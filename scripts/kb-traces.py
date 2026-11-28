@@ -158,13 +158,16 @@ def measure():
 
 
 def vt1_vs_vt2():
-    """VTracer 1 traces of the images the landing page shows traced by VTracer 2."""
+    """VTracer 1 traces of the images the landing page shows traced by VTracer 2.
+
+    Not the corgi: its traces are supplied rather than generated, and
+    kb-diagrams.py reads them directly.
+    """
     import tempfile
 
     slug = "vtracer-1-vs-vtracer-2"
     os.makedirs(os.path.join(OUT, slug), exist_ok=True)
     sources = {
-        "corgi-noise": os.path.join(ROOT, "public/compare/corgi-noise.webp"),
         "lion-badge": os.path.join(OUT, "why-convert-images-to-vector/lion-badge.png"),
         "cityscape-sunset": os.path.join(ROOT, "public/compare/cityscape-sunset.jpg"),
     }

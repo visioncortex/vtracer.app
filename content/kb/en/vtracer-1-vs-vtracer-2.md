@@ -8,13 +8,13 @@ published: 2026-11-22
 
 VTracer 1 traces the pixels it is given, faithfully. That is its strength on clean artwork and its weakness on everything else: when the pixels are noisy, too few or smoothly shaded, it traces those problems too. VTracer 2 adds a step before tracing that fixes the image first, and traces smooth color as gradients.
 
-![Three close-ups, each shown as the source image, the VTracer 1 trace and the VTracer 2 trace. A corgi from a heavily compressed JPEG: VTracer 1 traces blotches into the eyes and fur, VTracer 2 is clean. A lion badge from a 144-pixel PNG: VTracer 1's outlines are lumpy and grey, VTracer 2's are smooth and black. A sunset sky: VTracer 1 paints it one flat peach, VTracer 2 keeps the gradient.](/kb/images/vtracer-1-vs-vtracer-2/comparison.svg "The same three images, traced by VTracer 1 and VTracer 2: a compressed JPEG, a small PNG and a smooth gradient.")
+![Three close-ups, each shown as the source image, the VTracer 1 trace and the VTracer 2 trace. A corgi from a heavily compressed JPEG: VTracer 1 leaves blotches in the eyes and ragged edges on the fur, VTracer 2 is clean. A lion badge from a 144-pixel PNG: VTracer 1's outlines are lumpy and grey, VTracer 2's are smooth and black. A sunset sky: VTracer 1 paints it one flat peach, VTracer 2 keeps the gradient.](/kb/images/vtracer-1-vs-vtracer-2/comparison.svg "The same three images, traced by VTracer 1 and VTracer 2: a compressed JPEG, a small PNG and a smooth gradient.")
 
 ## Three limits of VTracer 1
 
 ### JPEG noise
 
-JPEG compression leaves blocks and ripples around edges, and colors that drift within flat areas. To VTracer 1's [clustering](/kb/color-clustering) those are real changes of color, so they come out as blotches, specks and ragged edges, each one a shape in the file. The corgi above shows it: VTracer 1 writes 1,556 shapes in 501 KB, VTracer 2 writes 414 in 190 KB.
+JPEG compression leaves blocks and ripples around edges, and colors that drift within flat areas. To VTracer 1's [clustering](/kb/color-clustering) those are real changes of color, so they come out as blotches, specks and ragged edges, each one a shape in the file. The corgi above shows it: VTracer 1 leaves blotches in the eyes and ragged edges on the fur, and writes 305 shapes where VTracer 2 writes 204.
 
 ### Low resolution
 

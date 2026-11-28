@@ -1008,8 +1008,10 @@ def watershed():
 def vt1_vs_vt2():
     """Three close-ups, each as the source, the VTracer 1 trace and the VTracer 2 trace.
 
-    The VTracer 1 traces come from scripts/kb-traces.py; the VTracer 2 traces
-    are the app's, from the landing page and the lion badge figure.
+    The VTracer 1 traces come from scripts/kb-traces.py, except the corgi's:
+    both corgi traces (corgi-surfing-vt1.svg and -vt2.svg) are supplied
+    rather than generated. The other VTracer 2 traces are
+    the app's, from the landing page and the lion badge figure.
     """
     import subprocess
     import tempfile
@@ -1022,8 +1024,8 @@ def vt1_vs_vt2():
         # source, VTracer 1, VTracer 2, crop (x, y, w, h) in source pixels, pixelated source
         (
             os.path.join(ROOT, "public/compare/corgi-noise.webp"),
-            os.path.join(d, "corgi-noise-vt1.svg"),
-            os.path.join(ROOT, "public/compare/corgi-noise_vtracer.svg"),
+            os.path.join(d, "corgi-surfing-vt1.svg"),
+            os.path.join(d, "corgi-surfing-vt2.svg"),
             (131, 22, 200, 150),
             False,
         ),
