@@ -1,4 +1,4 @@
-# vtracer.visioncortex.org
+# vtracer.app
 
 The landing page for [VTracer](https://github.com/visioncortex/vtracer), the
 raster-to-vector graphics converter.

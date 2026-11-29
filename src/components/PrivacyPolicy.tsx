@@ -21,7 +21,7 @@ export default function PrivacyPolicy() {
           registered in {LEGAL.registeredIn}, trading as Vision Cortex. We are the data controller
           for the information described here. This policy explains what personal information we
           handle, why, and what you can ask us to do with it. It applies to the App and to{" "}
-          <span className="legal-mono">vtracer.visioncortex.org</span>.
+          <span className="legal-mono">vtracer.app</span>.
         </p>
       </section>
 

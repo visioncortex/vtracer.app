@@ -8,7 +8,7 @@ on:
       - main
 
 concurrency:
-  group: vtracer.visioncortex.org
+  group: vtracer.app
   cancel-in-progress: false
 
 permissions:

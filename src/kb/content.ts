@@ -18,7 +18,7 @@ import { SECTIONS } from "./copy";
  * as finished HTML.
  */
 
-export const SITE = "https://vtracer.visioncortex.org";
+export const SITE = "https://vtracer.app";
 
 /** In the order the language links list them; English is the original. */
 export const KB_LANGS: Lang[] = ["en", "zh", "ja"];

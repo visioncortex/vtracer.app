@@ -72,7 +72,7 @@ function stopAnalytics() {
   setDisabled(true);
   window.gtag?.("consent", "update", { analytics_storage: "denied" });
 
-  // GA sets its cookies on the widest domain it can, .visioncortex.org, so
+  // GA sets its cookies on the widest domain it can, such as .vtracer.app, so
   // clear them there as well as on this host.
   const parts = location.hostname.split(".");
   const domains = parts.map((_, i) => parts.slice(i).join(".")).filter((d) => d.includes("."));

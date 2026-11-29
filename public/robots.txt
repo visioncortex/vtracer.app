@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vtracer.visioncortex.org/sitemap.xml
+Sitemap: https://vtracer.app/sitemap.xml
