@@ -796,6 +796,13 @@ body::after {
   line-height: 1.6;
 }
 
+/* -------------------------------------------------------------- line art */
+
+.line-art-hero {
+  margin: 0 auto clamp(28px, 4vw, 48px);
+  max-width: 1180px;
+}
+
 /* ---------------------------------------------------------------- pencil */
 
 /* The demo is a plain recording, not a pre-framed window like the Gen AI

@@ -5,11 +5,12 @@ import Footer from "./components/Footer";
 import GenAI from "./components/GenAI";
 import Hero from "./components/Hero";
 import Install from "./components/Install";
+import LineArt from "./components/LineArt";
 import Nav from "./components/Nav";
 import Pencil from "./components/Pencil";
 import Platforms from "./components/Platforms";
 import Accented from "./components/Accented";
-import { REPO } from "./site";
+import { LINE_ART, REPO } from "./site";
 import { useCopy } from "./site-copy";
 import { useDownloads } from "./useDownloads";
 import { useOS } from "./useOS";
@@ -17,7 +18,7 @@ import { useOS } from "./useOS";
 export default function App() {
   const os = useOS();
   const download = useDownloads();
-  const { sections, pencil, shotAlt, scarcity, cta, useCase } = useCopy();
+  const { sections, lineArt, pencil, shotAlt, scarcity, cta, useCase } = useCopy();
 
   return (
     <>
@@ -53,10 +54,28 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section" id="gen-ai">
+        <section className="section" id="line-art">
           <div className="shell">
             <div className="section-head">
               <span className="section-num">03</span>
+              <div>
+                <h2 className="display section-title">
+                  <Accented parts={lineArt.title} />
+                </h2>
+                <p className="section-note">{lineArt.note}</p>
+                <a className="btn btn-ghost btn-sm section-more" href={LINE_ART.article}>
+                  {lineArt.more}
+                </a>
+              </div>
+            </div>
+            <LineArt />
+          </div>
+        </section>
+
+        <section className="section" id="gen-ai">
+          <div className="shell">
+            <div className="section-head">
+              <span className="section-num">04</span>
               <div>
                 <h2 className="display section-title">
                   <Accented parts={sections.prompt.title} />
@@ -74,7 +93,7 @@ export default function App() {
         <section className="section" id="pencil">
           <div className="shell">
             <div className="section-head">
-              <span className="section-num">04</span>
+              <span className="section-num">05</span>
               <div>
                 <h2 className="display section-title">
                   <Accented parts={sections.pencil.title} />
@@ -92,7 +111,7 @@ export default function App() {
         <section className="section" id="download">
           <div className="shell">
             <div className="section-head">
-              <span className="section-num">05</span>
+              <span className="section-num">06</span>
               <div>
                 <h2 className="display section-title">
                   <Accented parts={sections.download.title} />
@@ -122,7 +141,7 @@ export default function App() {
         <section className="section" id="open-source">
           <div className="shell">
             <div className="section-head">
-              <span className="section-num">06</span>
+              <span className="section-num">07</span>
               <div>
                 <h2 className="display section-title">
                   <Accented parts={sections.open.title} />

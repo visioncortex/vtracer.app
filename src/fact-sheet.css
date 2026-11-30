@@ -346,7 +346,8 @@ a:hover {
 
 /* Pencil to vector. The demo is a plain recording, so unlike the Gen AI
    screenshot it needs a border of its own. */
-.fs-video {
+.fs-video,
+.fs-line-art {
   margin: 0 0 22px;
 }
 

@@ -45,7 +45,7 @@ translations should use the `zh`/`ja` Gen AI screenshots.
 | 20 | Gen AI | How to generate vector art with FLUX *(written)* | `flux-vector-art` |
 | 21 | Gen AI | How to generate vector art with Z-Image Turbo *(written)* | `z-image-vector-art` |
 | 22 | Gen AI | How to generate vector art with ChatGPT Codex *(written)* | `chatgpt-codex-vector-art` |
-| 23 | Tutorials | How to edit AI-generated art with a reference image *(written)* | `edit-with-a-reference-image` |
+| 23 | Tutorials | How to edit vector art with a reference image *(written)* | `edit-with-a-reference-image` |
 
 The Gen AI comparisons come from rounds in the app's history, collected by
 `scripts/kb-gen-samples.py` into `scripts/kb-sources/gen-ai/` (previews and

@@ -9,3 +9,9 @@ build
 # App screenshots for the KB; the figures in public/kb/images embed them.
 scripts/kb-sources/images/edit-with-a-reference-image/*.png
 scripts/kb-sources/images/chatgpt-codex-vector-art/*.png
+scripts/kb-sources/images/color-fitting/*.png
+scripts/kb-sources/images/gen-ai-lab/*.png
+scripts/kb-sources/images/line-art/*.png
+scripts/kb-sources/images/line-art/*.mov
+scripts/kb-sources/images/mesh-gradients/*.mov
+scripts/kb-sources/images/hardware-and-performance/*.png

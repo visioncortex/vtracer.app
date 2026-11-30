@@ -1,4 +1,4 @@
-import { FEATURES, GENAI, PENCIL, SHOWCASE, TRIAL, type Lang } from "./site";
+import { FEATURES, GENAI, LINE_ART, PENCIL, SHOWCASE, TRIAL, type Lang } from "./site";
 
 /**
  * Every word the fact sheet shows, one object per language. Media, framing and
@@ -34,6 +34,7 @@ export type FactSheetCopy = {
     engine: string;
     whatsNew: string;
     prompt: string;
+    lineArt: string;
     pencil: string;
     output: string;
     artwork: string;
@@ -44,6 +45,16 @@ export type FactSheetCopy = {
   /** In SHOWCASE order. */
   showcase: { title: string; blurb: string }[];
   genai: { intro: string; alt: string; points: Text[]; byo: Text };
+  /** Points in LINE_ART.points order; `media` is the image alt or video label. */
+  lineArt: {
+    intro: string;
+    caption: string;
+    outlines: string;
+    strokes: string;
+    outlinesAlt: string;
+    strokesAlt: string;
+    points: (Text & { media: string })[];
+  };
   /** Points in PENCIL.points order; `media` is the image alt or video label. */
   pencil: {
     intro: string;
@@ -67,6 +78,7 @@ export const en: FactSheetCopy = {
     engine: "What the engine does",
     whatsNew: "New in VTracer 2",
     prompt: "Prompt to vector",
+    lineArt: "Line art to strokes",
     pencil: "Pencil to vector",
     output: "Output",
     artwork: "Your artwork",
@@ -84,6 +96,32 @@ export const en: FactSheetCopy = {
       body: "VTracer can also talk to an sd-server you host yourself for generating graphics. It can be on the same machine, or on another machine you own.",
     },
   },
+  lineArt: {
+    intro:
+      "The new Line Art engine traces a drawing down the middle of each line, the way it was inked, instead of around both its edges, so it keeps the artistic quality of inked illustrations.",
+    caption:
+      "The same drawing as outlines and as strokes, with every path selected: 1,134 curves instead of 3,192, and 92 KB instead of 144 KB.",
+    outlines: "Outlines · 144 KB",
+    strokes: "Strokes · 92 KB",
+    outlinesAlt:
+      "Part of a drawing of a bowl of noodles, traced as filled outlines and shown with every path selected: two edges and a row of anchors along each line.",
+    strokesAlt:
+      "The same part traced by the Line Art engine as strokes: one path down the middle of each line, with far fewer anchors.",
+    points: [
+      {
+        title: "One line, one stroke",
+        body: "Each color here is a single stroke. The Line Art engine follows a line from end to end and fits it with as few curves as it needs, so the stem of the herb is one stroke and each vein another, not a chain of fragments.",
+        media:
+          "The herb from the noodle bowl, every stroke in one of five colors: the stem is one long stroke, and each vein is a stroke of its own.",
+      },
+      {
+        title: "Edit every detail",
+        body: "Saved as XSVG, each stroke keeps its width at every point, so the line keeps the swell and taper of the pen. Move an anchor, bend a curve or thicken a line: full artistic control over every detail, and the drawing keeps its hand-inked character.",
+        media:
+          "A traced bird in a vector editor. The anchors of its beak are dragged into a new shape, then the line over its head is made thicker.",
+      },
+    ],
+  },
   pencil: {
     intro: PENCIL.intro,
     heroLabel: PENCIL.hero.label,
@@ -96,6 +134,7 @@ export const en: FactSheetCopy = {
   },
   output: [
     "SVG, with adjustable curve simplification and path precision.",
+    "Centerline strokes from line art, with a width at every point in XSVG.",
     "Linear, radial and mesh gradients.",
     "Stacked compositing (no holes) or cutout (no seams).",
     "Background removal, producing a transparent canvas.",
@@ -149,6 +188,7 @@ export const zhHans: FactSheetCopy = {
     engine: "引擎能做什么",
     whatsNew: "VTracer 2 新功能",
     prompt: "从提示词到矢量图",
+    lineArt: "从线稿到矢量线条",
     pencil: "从铅笔草图到矢量图",
     output: "输出",
     artwork: "你的作品",
@@ -213,6 +253,29 @@ export const zhHans: FactSheetCopy = {
       body: "VTracer 也可以连接你自己部署的 sd-server 来生成图形。它可以在同一台机器上，也可以在你拥有的另一台机器上。",
     },
   },
+  lineArt: {
+    intro:
+      "全新的线稿引擎沿着每条线的中心描摹，就像它当初被勾画出来那样，而不是绕着线的两侧边缘，因此保留了手绘插画的艺术质感。",
+    caption:
+      "同一幅画分别描摹成轮廓和线条，全部路径选中：曲线从 3,192 条减少到 1,134 条，文件从 144 KB 减少到 92 KB。",
+    outlines: "轮廓 · 144 KB",
+    strokes: "线条 · 92 KB",
+    outlinesAlt:
+      "一碗面的线稿局部，描摹成填充轮廓，并显示为全部路径选中：每条线都有两条边缘和一排锚点。",
+    strokesAlt: "同一局部由线稿引擎描摹成线条：每条线中间只有一条路径，锚点少得多。",
+    points: [
+      {
+        title: "一条线，一笔画成",
+        body: "这里每种颜色都是一条完整的线条。线稿引擎从头到尾跟随一条线，只用必要数量的曲线来拟合，所以香草的茎是一条线，每条叶脉又各是一条，而不是一串碎片。",
+        media: "面碗里的香草，每条线条用五种颜色之一标出：茎是一条长长的线条，每条叶脉各自是一条线条。",
+      },
+      {
+        title: "每个细节，都能精修",
+        body: "保存为 XSVG 时，每条线条在每个点上都保留自己的粗细，留住笔触的起伏与收锋。移动锚点、弯曲曲线、加粗线条，每个细节都在你的艺术掌控之中，画作依然保有手绘的味道。",
+        media: "矢量编辑器中一只描摹好的小鸟。它鸟喙的锚点被拖成新的形状，接着头顶的线条被加粗。",
+      },
+    ],
+  },
   pencil: {
     intro:
       "给铅笔草图拍张照，拖进来就行。VTracer 会把你的线条从纸面上提取出来，去掉纸张、阴影和污渍，再以此生成。强度调低，只清理草图；调高，则变成完整的彩色作品。",
@@ -237,6 +300,7 @@ export const zhHans: FactSheetCopy = {
   },
   output: [
     "SVG，可调节曲线简化程度和路径精度。",
+    "线稿描摹为中心线线条，在 XSVG 中每个点都有自己的粗细。",
     "线性、径向和网格渐变。",
     "堆叠合成（无孔洞）或镂空合成（无接缝）。",
     "去除背景，得到透明画布。",
@@ -287,6 +351,7 @@ export const ja: FactSheetCopy = {
     engine: "エンジンにできること",
     whatsNew: "VTracer 2 の新機能",
     prompt: "プロンプトからベクターへ",
+    lineArt: "線画をストロークに",
     pencil: "鉛筆スケッチからベクターへ",
     output: "出力",
     artwork: "あなたの作品",
@@ -351,6 +416,32 @@ export const ja: FactSheetCopy = {
       body: "VTracer は、自分でホストする sd-server と通信して画像を生成することもできます。同じマシン上でも、所有する別のマシン上でもかまいません。",
     },
   },
+  lineArt: {
+    intro:
+      "新しい線画エンジンは、線の両側の輪郭をなぞるのではなく、描かれたとおりに線の中心をたどるので、インクで描いたイラストの芸術的な質感が保たれます。",
+    caption:
+      "同じ絵をアウトラインとストロークでトレースし、すべてのパスを選択した状態。曲線は 3,192 本から 1,134 本に、ファイルは 144 KB から 92 KB になります。",
+    outlines: "アウトライン · 144 KB",
+    strokes: "ストローク · 92 KB",
+    outlinesAlt:
+      "麺どんぶりの線画の一部。塗りのアウトラインとしてトレースし、すべてのパスを選択した状態で表示。線ごとに輪郭が 2 本と、アンカーが並んでいます。",
+    strokesAlt:
+      "同じ部分を線画エンジンでストロークとしてトレースしたもの。線の中心にパスが 1 本だけ通り、アンカーはずっと少なくなっています。",
+    points: [
+      {
+        title: "一本の線は、一本のストローク",
+        body: "ここでは色ひとつがストローク一本です。線画エンジンは線を端から端までたどり、必要最小限の曲線で当てはめるので、ハーブの茎は一本、葉脈もそれぞれ一本。細切れの寄せ集めにはなりません。",
+        media:
+          "麺どんぶりのハーブ。ストロークを 5 色で塗り分けています。茎は長いストローク一本、葉脈はそれぞれ一本のストロークです。",
+      },
+      {
+        title: "細部まで、思いどおりに編集",
+        body: "XSVG で保存すると、各ストロークは点ごとに太さを持ち、ペンの入りと抜きがそのまま残ります。アンカーを動かす、カーブを曲げる、線を太くする。細部まで芸術的なコントロールが効き、それでも手描きの味わいは失われません。",
+        media:
+          "ベクター編集アプリでトレース済みの鳥を編集しているところ。くちばしのアンカーをドラッグして形を変え、続いて頭の線を太くします。",
+      },
+    ],
+  },
   pencil: {
     intro:
       "鉛筆スケッチを写真に撮って、ドロップするだけ。VTracer が紙面から線だけを拾い上げ、紙や影や汚れを置き去りにして、そこから生成します。強度を低くすればスケッチのクリーンアップに、高くすれば仕上がった色付きの作品に。",
@@ -375,6 +466,7 @@ export const ja: FactSheetCopy = {
   },
   output: [
     "SVG。曲線の簡略化とパスの精度を調整できます。",
+    "線画を中心線のストロークに。XSVG では点ごとに太さを持ちます。",
     "線形、放射状、メッシュのグラデーション。",
     "スタック合成（穴なし）または切り抜き合成（継ぎ目なし）。",
     "背景の除去。透明なキャンバスになります。",
@@ -434,6 +526,7 @@ export function checkCopy(copy: FactSheetCopy) {
     ["features", copy.features.length, FEATURES.length],
     ["showcase", copy.showcase.length, SHOWCASE.length],
     ["genai.points", copy.genai.points.length, GENAI.points.length],
+    ["lineArt.points", copy.lineArt.points.length, LINE_ART.points.length],
     ["pencil.points", copy.pencil.points.length, PENCIL.points.length],
   ];
   for (const [name, have, want] of pairs) {

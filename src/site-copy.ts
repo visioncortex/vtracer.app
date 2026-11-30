@@ -78,6 +78,12 @@ export type SiteCopy = {
   sourceAlt: (title: string) => string;
   tracedAlt: (title: string) => string;
   genai: { alt: string; points: Text[] };
+  lineArt: FactSheetLineArt & {
+    title: Accented;
+    note: string;
+    /** Links to the Line Art article in the knowledge base, English only for now. */
+    more: string;
+  };
   pencil: FactSheetPencil;
   shotAlt: string;
   scarcity: { strong: string; rest: string };
@@ -96,6 +102,7 @@ export type SiteCopy = {
 };
 
 type FactSheetPencil = typeof fsEn.pencil;
+type FactSheetLineArt = typeof fsEn.lineArt;
 
 const META = Object.fromEntries(PLATFORMS.map((p) => [p.os, p.meta])) as Record<OS, string>;
 const SAMPLES = Object.fromEntries(COMPARISONS.map((c) => [c.id, c.label]));
@@ -171,6 +178,12 @@ export const en: SiteCopy = {
   sourceAlt: (title) => `${title}, source`,
   tracedAlt: (title) => `${title}, traced by VTracer 2`,
   genai: { alt: fsEn.genai.alt, points: fsEn.genai.points },
+  lineArt: {
+    ...fsEn.lineArt,
+    title: ["Line art to ", "strokes", ""],
+    note: `${fsEn.lineArt.intro} Drag across the bowl: the same drawing in 1,134 curves instead of 3,192, and 92 KB instead of 144 KB.`,
+    more: "Learn more",
+  },
   pencil: fsEn.pencil,
   shotAlt:
     "The VTracer 2 desktop app comparing a traced tiger mascot against its source, with model, clustering, compositing and curve-fitting controls in the side panel.",
@@ -273,6 +286,12 @@ export const zh: SiteCopy = {
   sourceAlt: (title) => `${title}，原图`,
   tracedAlt: (title) => `${title}，由 VTracer 2 描摹`,
   genai: { alt: fsZh.genai.alt, points: fsZh.genai.points },
+  lineArt: {
+    ...fsZh.lineArt,
+    title: ["从线稿到", "矢量线条", ""],
+    note: `${fsZh.lineArt.intro}拖动看看这碗面：同一幅画，曲线从 3,192 条减少到 1,134 条，文件从 144 KB 减少到 92 KB。`,
+    more: "了解更多",
+  },
   pencil: fsZh.pencil,
   shotAlt:
     "VTracer 2 桌面应用正在对比描摹好的老虎吉祥物与原图，侧边栏里是模型、聚合、合成和曲线拟合等参数。",
@@ -380,6 +399,12 @@ export const ja: SiteCopy = {
   sourceAlt: (title) => `${title}、元画像`,
   tracedAlt: (title) => `${title}、VTracer 2 によるトレース`,
   genai: { alt: fsJa.genai.alt, points: fsJa.genai.points },
+  lineArt: {
+    ...fsJa.lineArt,
+    title: ["線画を", "ストローク", "に"],
+    note: `${fsJa.lineArt.intro}この麺どんぶりの絵をドラッグして比べてみてください。同じ絵が、曲線 3,192 本から 1,134 本に、144 KB から 92 KB になります。`,
+    more: "詳しく見る",
+  },
   pencil: fsJa.pencil,
   shotAlt:
     "VTracer 2 デスクトップアプリが、トレースした虎のマスコットを元画像と比較している。サイドパネルにはモデル、クラスタリング、合成、曲線フィットの設定が並ぶ。",

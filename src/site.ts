@@ -169,6 +169,31 @@ export const GENAI = {
 };
 
 /**
+ * Line art to strokes. The same noodle bowl drawing traced by the Graphic
+ * model, as filled outlines, and by Line Art, as centerline strokes; both
+ * cropped to the parsley and shown as an editor would show every path
+ * selected. Figures from scripts/line-art-figures.py. The numbers are for the
+ * whole drawing: 3,192 curves and 144 KB as outlines, 1,134 and 92 KB as
+ * strokes.
+ */
+export const LINE_ART = {
+  article: "/kb/line-art-tracing",
+  outlines: "/line-art/outlines.svg",
+  strokes: "/line-art/strokes.svg",
+  points: [
+    { image: { src: "/line-art/splines.svg", width: 384, height: 216 } },
+    {
+      video: {
+        src: "/line-art/bird-edit.mp4",
+        poster: "/line-art/bird-edit-poster.webp",
+        width: 960,
+        height: 540,
+      },
+    },
+  ],
+};
+
+/**
  * Pencil to vector. A small model thresholds a photographed sketch, dropping
  * the paper, linearizing the lighting and filling in hatching, so the
  * generation model starts from line work as clean as a tablet drawing. The

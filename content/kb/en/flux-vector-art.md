@@ -33,7 +33,7 @@ FLUX models are trained with **flow matching**, which moves noise toward an imag
 1. Open the **Gen AI** tab and choose **FLUX.1 schnell** or **FLUX.2 klein** from the model menu. The first time, accept its license, and the app downloads it from Hugging Face and installs it. FLUX.1 schnell is the largest download in the lab, so allow time and disk space.
 2. Type a **subject** and any **details**, and pick an [art style](/kb/art-styles).
 3. **Generate.** The image is generated on your device and traced by VTracer 2, with the background removed.
-4. With FLUX.2 klein, click the **⋯** menu on a round in the column on the left and choose **Use as reference image**, then describe the change and generate again. The next round carries over its character or style. See [How to edit AI-generated art with a reference image](/kb/edit-with-a-reference-image).
+4. With FLUX.2 klein, click the **⋯** menu on a round in the column on the left and choose **Use as reference image**, then describe the change and generate again. The next round carries over its character or style. See [How to edit vector art with a reference image](/kb/edit-with-a-reference-image).
 
 ## FLUX.2 klein: the best for image-to-image
 

@@ -1909,8 +1909,22 @@ def app_shot(slug, name, marks, blur=()):
 
 
 def reference_steps():
-    """The two app screenshots for the reference-image tutorial, marked with its steps."""
+    """The app screenshots for the reference-image tutorial, marked with its steps."""
     slug = "edit-with-a-reference-image"
+    # Your own image: 1. Original, and the image in the Sketch panel.
+    # 2. Reference. 3. Raw, and the raw prompt. 4. Generate.
+    app_shot(slug, "own-image", [
+        ("box", 1364, 138, 1460, 164),
+        ("box", 1187, 175, 1459, 446),
+        ("badge", 1160, 310, 1),
+        ("box", 1187, 457, 1313, 490),
+        ("badge", 1160, 473, 2),
+        ("box", 1322, 563, 1458, 595),
+        ("box", 1185, 630, 1461, 721),
+        ("badge", 1160, 645, 3),
+        ("box", 1185, 795, 1461, 831),
+        ("badge", 1160, 813, 4),
+    ])
     # 1. The round's ⋯ menu, and its Use as reference image item; and the
     # Generate button, for step 3.
     app_shot(slug, "round-menu", [
@@ -1952,6 +1966,358 @@ def codex_setup():
         ("badge", 497, 358, 2),
     ], blur=[(634, 324, 768, 348)])
 
+
+# ------------------------------------------------------------- color fitting
+
+def fills_of(path):
+    """The distinct fill colors of a traced SVG, most-used first."""
+    import re
+    from collections import Counter
+
+    src = open(path).read()
+    counts = Counter()
+    for m in re.finditer(r'fill="(?:rgb\((\d+),(\d+),(\d+)\)|#([0-9a-fA-F]{6}))"', src):
+        if m.group(4):
+            h = m.group(4)
+            rgb = tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+        else:
+            rgb = tuple(int(v) for v in m.group(1, 2, 3))
+        counts[rgb] += 1
+    return [c for c, _ in counts.most_common()]
+
+
+def hexc(rgb):
+    return "#%02x%02x%02x" % rgb
+
+
+def palettes():
+    """One corgi, three ways: VTracer 2 in full color, a four-filament palette, a duo-tone.
+
+    The full-color trace is the one in vtracer-1-vs-vtracer-2; the palette
+    traces are the app's, supplied in scripts/kb-sources/images/color-fitting/.
+    Under each, its colors: every fill of the full-color trace as a thin
+    stripe, sorted by hue; the palette entries as swatches.
+    """
+    import colorsys
+
+    from PIL import Image
+
+    slug = "color-fitting"
+    traces = [
+        os.path.join(SRC, "vtracer-1-vs-vtracer-2/corgi-surfing-vt2.svg"),
+        os.path.join(SRC, slug, "corgi-4-filament.svg"),
+        os.path.join(SRC, slug, "corgi-duo-tone.svg"),
+    ]
+    P, gap, top, left, sw = 300, 24, 40, 40, 36
+    body = []
+    for k, path in enumerate(traces):
+        x = left + k * (P + gap)
+        im = render_svg(path, P * 2, "white")
+        canvas = Image.new("RGB", (P * 2, P * 2), "white")
+        if im.height > P * 2:
+            im = im.resize((round(im.width * P * 2 / im.height), P * 2), Image.LANCZOS)
+        canvas.paste(im, ((P * 2 - im.width) // 2, (P * 2 - im.height) // 2))
+        body.append(f'<image x="{x}" y="{top}" width="{P}" height="{P}" href="data:image/webp;base64,{webp_data(canvas, 82)}"/>')
+        body.append(f'<rect x="{x}" y="{top}" width="{P}" height="{P}" fill="none" stroke="{GRID}" stroke-width="1.5"/>')
+        colors = fills_of(path)
+        y = top + P + 20
+        if k == 0:
+            colors.sort(key=lambda c: (lambda h, l, s: (s < 0.12, h if s >= 0.12 else l))(*colorsys.rgb_to_hls(*(v / 255 for v in c))))
+            step = P / len(colors)
+            for i, c in enumerate(colors):
+                body.append(f'<rect x="{f(x + i * step)}" y="{y}" width="{f(step + 0.4)}" height="{sw}" fill="{hexc(c)}"/>')
+        else:
+            colors.sort(key=lambda c: -sum(c))
+            g = 12
+            x0 = x + (P - len(colors) * sw - (len(colors) - 1) * g) / 2
+            for i, c in enumerate(colors):
+                body.append(
+                    f'<rect x="{f(x0 + i * (sw + g))}" y="{y}" width="{sw}" height="{sw}" rx="6" '
+                    f'fill="{hexc(c)}" stroke="{DIM}" stroke-width="1.5"/>'
+                )
+    w = left + 3 * P + 2 * gap + 40
+    write(slug, "palettes.svg", svg(w, top + P + 20 + sw + 40, "\n".join(body)))
+
+
+def interior_vote():
+    """How Automatic picks its colors, on a few pixels.
+
+    Left: a light disc with a dark outline on a teal ground, anti-aliased, so
+    every edge leaves blends. Middle: the pixels that vote, those whose whole
+    3x3 neighbourhood is one color; the rest are dimmed. Right: the palette,
+    the two fills from the vote (1), then the outline's ink (2), which has no
+    interior and comes from the second round.
+    """
+    n_x, n_y, c = 20, 14, 18
+    ground, disc, ink = (0, 151, 167), (244, 244, 242), (27, 27, 27)
+    cx, cy, r, wid = 10.2, 7.1, 4.7, 1.1
+    ss = 8
+
+    def at(x, y):
+        d = math.hypot(x - cx, y - cy)
+        if d < r - wid / 2:
+            return disc
+        if d < r + wid / 2:
+            return ink
+        return ground
+
+    grid, pure = [], []
+    for j in range(n_y):
+        row, prow = [], []
+        for i in range(n_x):
+            samples = [at(i + (a + 0.5) / ss, j + (b + 0.5) / ss) for a in range(ss) for b in range(ss)]
+            mix = tuple(round(sum(s[k] for s in samples) / len(samples)) for k in range(3))
+            row.append(mix)
+            prow.append(samples[0] if all(s == samples[0] for s in samples) else None)
+        grid.append(row)
+        pure.append(prow)
+
+    def votes(i, j):
+        own = pure[j][i]
+        if own is None:
+            return False
+        for dj in (-1, 0, 1):
+            for di in (-1, 0, 1):
+                ii, jj = i + di, j + dj
+                # Past the image's edge counts as the same color.
+                if 0 <= ii < n_x and 0 <= jj < n_y and pure[jj][ii] != own:
+                    return False
+        return True
+
+    top, left, gap = 40, 40, 72
+    W, H = n_x * c, n_y * c
+    body = []
+    for k in range(2):
+        x0 = left + k * (W + gap)
+        for j in range(n_y):
+            for i in range(n_x):
+                x, y = x0 + i * c, top + j * c
+                body.append(f'<rect x="{x}" y="{y}" width="{c}" height="{c}" fill="{hexc(grid[j][i])}"/>')
+                if k == 1:
+                    if votes(i, j):
+                        body.append(f'<circle cx="{x + c / 2}" cy="{y + c / 2}" r="3.5" fill="{BG}"/>')
+                    else:
+                        body.append(f'<rect x="{x}" y="{y}" width="{c}" height="{c}" fill="{BG}" fill-opacity="0.72"/>')
+        for i in range(n_x + 1):
+            body.append(f'<path d="M{x0 + i * c} {top} V{top + H}" stroke="{BG}" stroke-opacity="0.35" stroke-width="1"/>')
+        for j in range(n_y + 1):
+            body.append(f'<path d="M{x0} {top + j * c} H{x0 + W}" stroke="{BG}" stroke-opacity="0.35" stroke-width="1"/>')
+        body.append(f'<rect x="{x0}" y="{top}" width="{W}" height="{H}" fill="none" stroke="{GRID}" stroke-width="1.5"/>')
+    mid = top + H / 2
+    body.append(arrow(left + W + 16, mid, left + W + gap - 16))
+    px = left + 2 * (W + gap)
+    body.append(arrow(px - gap + 16, mid, px - 16))
+    s = 44
+    rows = [(1, ground), (1, disc), (2, ink)]
+    y0 = mid - (len(rows) * s + (len(rows) - 1) * 16) / 2
+    for i, (n, col) in enumerate(rows):
+        y = y0 + i * (s + 16)
+        body.append(badge(px + 15, y + s / 2, n))
+        body.append(f'<rect x="{px + 44}" y="{f(y)}" width="{s}" height="{s}" rx="8" fill="{hexc(col)}" stroke="{DIM}" stroke-width="1.5"/>')
+    write("color-fitting", "interior-vote.svg", svg(px + 44 + s + 40, top + H + 40, "\n".join(body)))
+
+
+def palette_steps():
+    """The Color Fitting section: Automatic with Max Colors, and the Manage palettes window."""
+    # 1. Automatic. 2. Max Colors, here 3: the duo-tone corgi.
+    app_shot("color-fitting", "automatic", [
+        ("box", 1186, 444, 1334, 482),
+        ("badge", 1160, 463, 1),
+        ("box", 1184, 503, 1478, 564),
+        ("badge", 1160, 545, 2),
+    ])
+    app_shot("color-fitting", "manage-palettes", [
+        # 1. Fixed Palette. 2. The palette menu. 3. The settings button.
+        ("box", 1330, 446, 1474, 480),
+        ("badge", 1160, 463, 1),
+        ("box", 1186, 490, 1444, 560),
+        ("badge", 1160, 525, 2),
+        ("box", 1450, 513, 1474, 537),
+        ("badge", 1471, 570, 3),
+        # 4. A new palette, its name, colors and Save.
+        ("box", 733, 172, 757, 196),
+        ("box", 786, 178, 1114, 538),
+        ("badge", 760, 140, 4),
+    ])
+
+
+
+def gen_ai_models_window():
+    """The Models window: the Language tab's translators, and the Runtime tab."""
+    slug = "gen-ai-lab"
+    # 1. The Language tab. 2. Install, for a translator not yet installed.
+    app_shot(slug, "translator", [
+        ("box", 684, 160, 750, 194),
+        ("badge", 717, 138, 1),
+        ("box", 956, 431, 1024, 467),
+        ("badge", 1078, 449, 2),
+    ])
+    # 1. The Runtime tab. 2. The active runtime. 3. Use, to switch back.
+    app_shot(slug, "runtime", [
+        ("box", 763, 160, 821, 194),
+        ("badge", 792, 138, 1),
+        ("box", 517, 290, 1035, 345),
+        ("badge", 1078, 317, 2),
+        ("box", 881, 363, 935, 399),
+        ("badge", 1078, 381, 3),
+    ])
+
+
+
+def own_image_edit():
+    """Editing your own artwork with a reference image: the ginger cat, then the same cat jumping.
+
+    ginger-cat.svg is VTracer 2's trace of the landing page's ginger cat, with
+    the background removed; ginger-cat-jump.svg is the round FLUX.2 klein made
+    with that image as the reference and a raw prompt, traced. Both are drawn
+    on white at the same scale, so they line up.
+    """
+    slug = "edit-with-a-reference-image"
+    d = os.path.join(SRC, slug)
+    P, top, left, gap = 320, 40, 40, 96
+    body = []
+    for k, name in enumerate(("ginger-cat.svg", "ginger-cat-jump.svg")):
+        x = left + k * (P + gap)
+        im = render_svg(os.path.join(d, name), P * 2, "white")
+        body.append(f'<image x="{x}" y="{top}" width="{P}" height="{P}" href="data:image/webp;base64,{webp_data(im, 85)}"/>')
+        body.append(f'<rect x="{x}" y="{top}" width="{P}" height="{P}" fill="none" stroke="{GRID}" stroke-width="1.5"/>')
+    body.append(arrow(left + P + 24, top + P / 2, left + P + gap - 24))
+    write(slug, "own-image-edit.svg", svg(left + 2 * P + gap + 40, top + P + 40, "\n".join(body)))
+
+
+def line_art_steps():
+    """The Line Art settings on the VT2 tab: 1. Line Art. 2. Resolution.
+    3. Max Stroke Width. 4. Variable Width Stroke. 5. Simplify."""
+    app_shot("line-art", "app", [
+        ("box", 1332, 185, 1472, 216),
+        ("badge", 1160, 200, 1),
+        ("box", 1187, 388, 1476, 423),
+        ("badge", 1160, 405, 2),
+        ("box", 1185, 504, 1478, 550),
+        ("badge", 1160, 522, 3),
+        ("box", 1185, 562, 1364, 587),
+        ("badge", 1160, 575, 4),
+        ("box", 1185, 654, 1478, 700),
+        ("badge", 1160, 677, 5),
+    ])
+
+
+def outlines_vs_strokes():
+    """The parsley in the noodle bowl, traced as outlines and as strokes, with
+    every path selected. Rendered from the landing page's figures, which
+    scripts/line-art-figures.py draws; the file sizes are the whole drawing's."""
+    W, H, top, left, gap = 560, 315, 30, 30, 30
+    body = []
+    for k, (name, size) in enumerate((("outlines.svg", "144 KB"), ("strokes.svg", "92 KB"))):
+        x = left + k * (W + gap)
+        im = render_svg(os.path.join(ROOT, "public/line-art", name), W * 2)
+        body.append(f'<image x="{x}" y="{top}" width="{W}" height="{H}" href="data:image/webp;base64,{webp_data(im, 85)}"/>')
+        body.append(text(x + W / 2, top + H + 36, size, 20, FG))
+    write("line-art", "outlines-vs-strokes.svg", svg(2 * left + 2 * W + gap, top + H + 60, "\n".join(body)))
+
+
+def stroke_widths():
+    """A variable-width stroke, from the XSVG spec's own sample (the taper in
+    the xsvg.visioncortex.org dataset, vstroke.xsvg). Left, the path as
+    written: its centerline, its two anchors, and the width x:w gives each,
+    circled. Right, the filled outline the XSVG compiler lowers it to
+    (vstroke.svg, compiled by xsvg)."""
+    import re
+
+    d = os.path.join(SRC, "line-art")
+    src = open(os.path.join(d, "vstroke.xsvg")).read()
+    tag = re.search(r'<path d="([^"]*)" x:w="([^"]*)"[^>]*stroke="#1657b5"', src)
+    path, widths = tag.group(1), list(map(float, tag.group(2).split()))
+    nums = list(map(float, re.findall(r"-?[\d.]+", path)))
+    anchors = [(nums[0], nums[1]), (nums[-2], nums[-1])]
+    assert len(widths) == len(anchors)
+    outline = re.search(r'<path fill="#1657b5"[^>]* d="([^"]*)"', open(os.path.join(d, "vstroke.svg")).read()).group(1)
+
+    # The taper spans x 40-315, y 60-150 in the sample's own units.
+    S, ox, oy = 1.6, 20, 50
+    vw, vh = 310 * S, 110 * S
+    gap, top, left = 110, 30, 30
+
+    def panel(x, inner):
+        return (
+            f'<svg x="{x}" y="{top}" width="{f(vw)}" height="{f(vh)}" viewBox="{ox} {oy} 310 110" overflow="visible">'
+            f"{inner}</svg>"
+        )
+
+    anchors_svg = "".join(
+        f'<circle cx="{f(ax)}" cy="{f(ay)}" r="{f(w / 2)}" fill="none" stroke="{GOLD}" stroke-width="1" vector-effect="non-scaling-stroke"/>'
+        f'<rect x="{f(ax - 2.5)}" y="{f(ay - 2.5)}" width="5" height="5" fill="{BG}" stroke="{BRAND}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>'
+        for (ax, ay), w in zip(anchors, widths)
+    )
+    source = (
+        f'<path d="{path}" fill="none" stroke="{BRAND}" stroke-width="2" vector-effect="non-scaling-stroke"/>'
+        + anchors_svg
+    )
+    compiled = f'<path d="{outline}" fill="{FG}"/>'
+    x2 = left + vw + gap
+    body = [
+        panel(left, source),
+        arrow(left + vw + 30, top + vh / 2, x2 - 30),
+        panel(x2, compiled),
+        text(left + vw / 2, top + vh + 40, 'x:w="2 30"', 18, GOLD),
+        text(x2 + vw / 2, top + vh + 40, "SVG", 18, MUTED),
+    ]
+    write("line-art", "stroke-widths.svg", svg(f(x2 + vw + left), f(top + vh + 62), "\n".join(body)))
+
+def blush_edit_video():
+    """Editing the blush of the anime face's mesh in a vector editor: the
+    blush's corners are selected and dragged lower. Transcoded to H.264 at
+    30 fps, with a poster from the moment the corners are selected, which the
+    knowledge base pairs with the clip by name (-poster.webp)."""
+    import io
+    import subprocess
+
+    from PIL import Image
+
+    src = os.path.join(SRC, "mesh-gradients", "blush-edit.mov")
+    if not os.path.exists(src):
+        print("skipped mesh-gradients blush-edit (recording not present)")
+        return
+    d = os.path.join(OUT, "mesh-gradients")
+    mp4 = os.path.join(d, "blush-edit.mp4")
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-i", src, "-an", "-vf", "fps=30,format=yuv420p",
+         "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-movflags", "+faststart", mp4],
+        check=True,
+    )
+    # Homebrew's ffmpeg has no WebP encoder, so the frame goes through Pillow.
+    frame = subprocess.run(
+        ["ffmpeg", "-v", "error", "-ss", "2.6", "-i", mp4, "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"],
+        check=True, capture_output=True,
+    ).stdout
+    Image.open(io.BytesIO(frame)).save(os.path.join(d, "blush-edit-poster.webp"), quality=82)
+    print("wrote", mp4)
+
+
+def ultra_resolution():
+    """The Model and Clustering sections of the VT2 tab with Ultra chosen.
+
+    The screenshot is a small crop of the side panel, so it sits at about its
+    own size in a wide frame rather than being stretched to the column."""
+    from PIL import Image
+
+    src = os.path.join(SRC, "hardware-and-performance", "ultra.png")
+    if not os.path.exists(src):
+        print("skipped hardware-and-performance ultra (screenshot not present)")
+        return
+    im = Image.open(src).convert("RGB")
+    w, h = im.size
+    W, pad = 900, 30
+    # The column is about 720 px wide, so 1.25x here shows it near 1:1.
+    dw, dh = w * 1.25, h * 1.25
+    x = (W - dw) / 2
+    body = (
+        f'<image x="{f(x)}" y="{pad}" width="{f(dw)}" height="{f(dh)}" href="data:image/webp;base64,{webp_data(im, 90)}"/>'
+        f'<rect x="{f(x)}" y="{pad}" width="{f(dw)}" height="{f(dh)}" rx="10" fill="none" stroke="{GRID}" stroke-width="1.5"/>'
+    )
+    write("hardware-and-performance", "ultra.svg", svg(W, f(dh + 2 * pad), body))
+
+
 raster_vs_vector()
 photo_vs_trace()
 sticker()
@@ -1991,3 +2357,13 @@ silhouette()
 curve_modes()
 reference_steps()
 codex_setup()
+palettes()
+interior_vote()
+palette_steps()
+gen_ai_models_window()
+own_image_edit()
+line_art_steps()
+outlines_vs_strokes()
+stroke_widths()
+blush_edit_video()
+ultra_resolution()

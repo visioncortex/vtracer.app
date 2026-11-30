@@ -34,7 +34,7 @@ SVG icons and illustrations stay crisp on high-resolution screens, are usually s
 
 Print needs far more pixels than a screen: the usual guidance is around 300 pixels per inch at the final size. For a 2-metre banner, that is a raster file tens of thousands of pixels wide. A vector file prints sharp at any size with no such arithmetic, which is why large format printing, vehicle wraps and signage prefer it.
 
-**Screen printing** goes further. Each ink is printed through its own screen, so the artwork has to be split into one layer per color, called color separations. With vector artwork in a few solid colors, each separation is simply the shapes of one color.
+**Screen printing** goes further. Each ink is printed through its own screen, so the artwork has to be split into one layer per color, called color separations. With vector artwork in a few solid colors, each separation is simply the shapes of one color. [Color fitting](/kb/color-fitting) traces straight to the inks you will print with.
 
 ![A sunset illustration made of three colors, shown as the sum of three separate single-color layers: the sun, the back hill and the front hill.](/kb/images/why-convert-images-to-vector/color-separations.svg "Color separations for screen printing: one screen per ink. In vector artwork each separation is just the shapes of one color.")
 
@@ -48,6 +48,8 @@ A laser works in two ways:
 ![A drop shape marked two ways: on the left a dashed line where the laser follows the outline once; on the right horizontal lines where the laser sweeps across the whole shape.](/kb/images/why-convert-images-to-vector/laser-cut-vs-engrave.svg "1: cutting and scoring follow the vector outline once. 2: raster engraving sweeps across the whole area, line by line.")
 
 Laser software such as LightBurn and xTool Creative Space imports SVG directly. The quality of the outline matters more than anywhere else: every speck in the trace becomes a tiny stray cut, and a gap in an outline means a part that does not come free.
+
+To score or engrave a line drawing, the beam should follow each line once, down its middle. Traced as filled shapes, every line has two edges, and the laser goes round both. A [centerline trace](/kb/line-art-tracing) gives one vector stroke per line, which pen plotters and embroidery machines want too.
 
 ## Die cutting, vinyl and stickers
 
@@ -73,7 +75,7 @@ Not every vector file is a good one. Whatever the destination, look for:
 
 - **Clean, closed shapes.** No gaps in outlines, no stray specks.
 - **Few nodes.** Smooth curves with few anchor points cut, engrave and edit more cleanly than jagged outlines with thousands. See [Curve fitting](/kb/curve-fitting).
-- **Few, solid colors** for screen printing, vinyl and engraving. See [Color clustering](/kb/color-clustering).
+- **Few, solid colors** for screen printing, vinyl, engraving and multi-color 3D printing. See [Color clustering](/kb/color-clustering) and [Color fitting](/kb/color-fitting).
 - **The right layering.** Layered vinyl and paper crafts suit stacked shapes, each layer sitting on the one below. A single-sheet laser or plotter cut suits cutout shapes, where no edge is cut twice. See [Stacked vs cutout](/kb/stacked-vs-cutout).
 
 ## How to convert

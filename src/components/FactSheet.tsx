@@ -1,4 +1,4 @@
-import { COMPARISONS, GENAI, ORG, PENCIL, SHOWCASE, SHOWCASE_ASPECT, STAGE_ASPECT } from "../site";
+import { COMPARISONS, GENAI, LINE_ART, ORG, PENCIL, SHOWCASE, SHOWCASE_ASPECT, STAGE_ASPECT } from "../site";
 import { checkCopy, type FactSheetCopy } from "../fact-sheet-copy";
 import { frame, type Focus } from "../frame";
 
@@ -16,6 +16,7 @@ function Split({
   aspect,
   focus,
   transparent,
+  rasterLeft = true,
 }: {
   leftSrc: string;
   rightSrc: string;
@@ -26,6 +27,8 @@ function Split({
   aspect: number;
   focus: Focus;
   transparent?: boolean;
+  /** The left side is a source raster, shown without smoothing. */
+  rasterLeft?: boolean;
 }) {
   const framing = frame(stageAspect, aspect, focus);
 
@@ -39,7 +42,7 @@ function Split({
         <img src={rightSrc} alt={alt} style={framing} />
       </div>
       <div className="fs-layer" style={{ clipPath: "inset(0 50% 0 0)" }}>
-        <img className="raster" src={leftSrc} alt="" style={framing} />
+        <img className={rasterLeft ? "raster" : undefined} src={leftSrc} alt="" style={framing} />
       </div>
       <span className="fs-tag left">{leftLabel}</span>
       <span className="fs-tag right">{rightLabel}</span>
@@ -124,6 +127,73 @@ export default function FactSheet({ copy }: { copy: FactSheetCopy }) {
               <p>{copy.showcase[i].blurb}</p>
             </article>
           ))}
+        </div>
+      </Section>
+
+      <Section title={copy.sections.lineArt}>
+        <p>{copy.lineArt.intro}</p>
+        <figure className="fs-line-art">
+          <Split
+            leftSrc={LINE_ART.outlines}
+            rightSrc={LINE_ART.strokes}
+            leftLabel={copy.lineArt.outlines}
+            rightLabel={copy.lineArt.strokes}
+            alt={`${copy.lineArt.outlinesAlt} ${copy.lineArt.strokesAlt}`}
+            stageAspect={16 / 9}
+            aspect={16 / 9}
+            focus={{ x: 0.5, y: 0.5, zoom: 1 }}
+            rasterLeft={false}
+          />
+          <figcaption className="fs-caption">{copy.lineArt.caption}</figcaption>
+        </figure>
+        <div className="fs-cols fs-pair">
+          {LINE_ART.points.map((point, i) => {
+            const text = copy.lineArt.points[i];
+            return (
+              <article key={point.image?.src ?? point.video?.src}>
+                <div className="fs-media">
+                  {point.image ? (
+                    <img
+                      src={point.image.src}
+                      alt={text.media}
+                      width={point.image.width}
+                      height={point.image.height}
+                      loading="lazy"
+                    />
+                  ) : (
+                    point.video && (
+                      <>
+                        {/* Twelve seconds of editing that loops like a GIF,
+                            as the Pencil card's clip does; CSS swaps in the
+                            still for readers who ask for less motion. */}
+                        <video
+                          className="motion"
+                          src={point.video.src}
+                          width={point.video.width}
+                          height={point.video.height}
+                          aria-label={text.media}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                        />
+                        <img
+                          className="still"
+                          src={point.video.poster}
+                          alt={text.media}
+                          width={point.video.width}
+                          height={point.video.height}
+                          loading="lazy"
+                        />
+                      </>
+                    )
+                  )}
+                </div>
+                <h3>{text.title}</h3>
+                <p>{text.body}</p>
+              </article>
+            );
+          })}
         </div>
       </Section>
 

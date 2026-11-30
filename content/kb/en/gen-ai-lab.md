@@ -29,7 +29,7 @@ Any round's result can be the starting picture for another round, to carry its l
 2. In the new **Pending** round, check that the image is in the **Sketch** panel and **Reference** is selected.
 3. Write the change you want in the prompt, such as *smiling, mouth open*, and **Generate**.
 
-[How to edit AI-generated art with a reference image](/kb/edit-with-a-reference-image) walks through it with screenshots.
+[How to edit vector art with a reference image](/kb/edit-with-a-reference-image) walks through it with screenshots.
 
 ## Seeds
 
@@ -57,15 +57,39 @@ The lab can also send generation to an **sd-server** you run yourself, on the sa
 
 If you use OpenAI's Codex, the lab can generate with it instead. You sign in to Codex yourself, and it uses your own plan. This is the one option in which your prompt leaves your machine: it is sent to OpenAI. Tracing still runs on your device. See [How to generate vector art with ChatGPT Codex](/kb/chatgpt-codex-vector-art).
 
+## Models and the runtime
+
+A model running on your device comes in two parts, installed separately:
+
+- **The model** is the trained network, its weights: the large download from Hugging Face. It decides what the pictures look like.
+- **The runtime** is the program that runs a model on your machine. VTracer uses [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp), an open-source engine for Stable Diffusion, FLUX and Z-Image models. It is small, tens of megabytes, and built for your system, such as macOS on Apple silicon.
+
+Every local model runs on the one **active** runtime. Because the two are separate, the runtime can be updated without downloading any model again: a newer one can bring speed-ups, fixes and support for newer models to all the models you have installed.
+
+### Update the runtime
+
+![The Models window on its Runtime tab, marked 1. It explains that models run on the active runtime, and that installing one makes it active while the one it replaces stays installed. Two runtimes are installed: stable-diffusion.cpp master-1141, 38 MB, for macOS 26 or later on Apple silicon, marked Active and marked 2; and master-841, 48 MB, with a Use button, marked 3.](/kb/images/gen-ai-lab/runtime.svg "The Runtime tab: the active runtime (2), and an earlier one kept installed, with Use to switch back to it (3).")
+
+1. In the **Gen AI** tab, click the **settings** button, the gear beside the menu in the **Model** section. In the **Models** window, open the **Runtime** tab.
+2. When a newer runtime is offered, install it. It becomes the **Active** one, and the runtime it replaces stays installed. Runtimes are named by their stable-diffusion.cpp build: master-1141 is newer than master-841.
+3. If a model misbehaves on the new runtime, click **Use** beside the earlier one to switch back. **Uninstall** removes a runtime you no longer need.
+
 ## Your prompt stays on your device
 
 With a local model or your own server, the prompt, the generated image and the trace never leave machines you control. There is no subscription and no upload.
 
-### Prompts in Chinese or Japanese
+### Prompts in other languages
 
-You can write your prompt in **Chinese** or **Japanese**. Z-Image Turbo and FLUX.2 klein read them directly: their text encoder, Qwen3, is a multilingual language model. The other models, SD-Turbo, SDXL-Turbo and FLUX.1 schnell, only understand English, so for them the lab translates your prompt into English first.
+You can write your prompt in **Chinese**, **Japanese** or **Korean**. Z-Image Turbo and FLUX.2 klein read Chinese and Japanese directly: their text encoder, Qwen3, is a multilingual language model. The other models, SD-Turbo, SDXL-Turbo and FLUX.1 schnell, only understand English, so for them the lab translates your prompt into English first. For example, a prompt of *柴犬, 座っていること, 微笑んでいる* reached SD-Turbo as *Shiba Inu, Sitting, She's smiling*.
 
-The translation uses the same models as [Firefox Translations](https://github.com/mozilla/translations), Mozilla's translation engine, which are small, about 36 MB per language, and run entirely on your machine. Download them from the app's **Language** tab; like everything else in the lab, your prompt is not sent anywhere to be translated. For example, a prompt of *柴犬, 座っていること, 微笑んでいる* reached SD-Turbo as *Shiba Inu, Sitting, She's smiling*.
+The translation uses the same models as [Firefox Translations](https://github.com/mozilla/translations), Mozilla's translation engine. They are small, about 23 MB per language, and run entirely on your machine: like everything else in the lab, your prompt is not sent anywhere to be translated.
+
+If you use the app in Chinese, the Chinese translator is downloaded for you. To add one yourself, for example to write prompts in Japanese while the app is in English:
+
+![The Models window on its Language tab, marked 1. It explains that translation models turn prompts written in another language into English, for models that read only English, and that they run on this machine, under the Mozilla Public License 2.0. Three translators of 23 MB each: Chinese to English and Japanese to English, installed, with Uninstall buttons; and Korean to English, with an Install button, marked 2.](/kb/images/gen-ai-lab/translator.svg "The Language tab: a translator per language, each about 23 MB. Install adds one (2); Uninstall removes it.")
+
+1. In the **Gen AI** tab, click the **settings** button, the gear beside the menu in the **Model** section. In the **Models** window, open the **Language** tab.
+2. Click **Install** beside the language you write in. **Uninstall** removes a translator again.
 
 ## From a sketch instead
 

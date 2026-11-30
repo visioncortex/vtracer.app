@@ -75,7 +75,7 @@ For black-and-white work, `bw` splits every pixel into foreground or background:
 - A **fixed threshold**, from 0 to 255, treats everything darker than it as ink.
 - An **adaptive threshold** compares each pixel with the average of the pixels around it, using the Bradley–Roth method. A shadow across a photographed page or uneven scanner lighting then no longer swallows the lines, because each line only has to be darker than its own surroundings.
 
-Whichever method forms the regions, VTracer 1 can also snap the result to a fixed palette of your own colors, or reduce it to a set number of colors.
+Whichever method forms the regions, VTracer 1 can also snap the result to a fixed palette of your own colors, or reduce it to a set number of colors. VTracer 2 does both too; see [Color fitting](/kb/color-fitting).
 
 ## Where clustering struggles
 

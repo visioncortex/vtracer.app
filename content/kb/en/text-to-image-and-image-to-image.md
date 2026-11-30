@@ -48,7 +48,7 @@ That makes a reference image the way to **edit** a picture with words. Here, FLU
 
 The fox's colors, markings, pose and tail carry over almost exactly; only the expression changes, as the prompt asked. With image-to-image, the same request would have had to fight the closed eyes already in the picture. With a reference, the model draws a new picture that matches it.
 
-Models must be trained for this. In the Gen AI lab, **FLUX.2 klein** and **OpenAI Codex** support reference images: click the **⋯** menu on a round and choose **Use as reference image** to carry its look into the next round ([step by step](/kb/edit-with-a-reference-image)), or use a sketch as the reference. [Codex](/kb/chatgpt-codex-vector-art#from-a-sketch) shows three sketched cats redrawn this way. That is the way to edit a character, or to build a consistent set, such as one mascot in several poses or expressions.
+Models must be trained for this. In the Gen AI lab, **FLUX.2 klein** and **OpenAI Codex** support reference images: click the **⋯** menu on a round and choose **Use as reference image** to carry its look into the next round ([step by step](/kb/edit-with-a-reference-image)), or put a sketch or your own artwork in the **Sketch** panel as the reference. [Codex](/kb/chatgpt-codex-vector-art#from-a-sketch) shows three sketched cats redrawn this way. That is the way to edit a character, or to build a consistent set, such as one mascot in several poses or expressions.
 
 <!-- Reference mode rounds exist in the history for FLUX.2 klein and Codex. -->
 

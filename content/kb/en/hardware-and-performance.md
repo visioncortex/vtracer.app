@@ -1,6 +1,6 @@
 ---
 title: Hardware and performance in VTracer 2
-description: Where VTracer 2 spends its time, how the app caches the slow part so changing settings stays quick, and which hardware makes tracing faster.
+description: Where VTracer 2 spends its time, how the app caches the slow part, which hardware makes tracing faster, and what Ultra resolution needs.
 section: vtracer-2
 order: 40
 published: 2026-11-22
@@ -32,6 +32,19 @@ VTracer 2.0.14 made the engine use about half the memory and run up to twice as 
 
 Without a suitable GPU, the engine runs on the CPU, using every core, and still produces the same trace, only more slowly.
 
+## Ultra resolution
+
+With the Graphic engine, the **Resolution** setting under **Clustering** decides how finely the engine works: **Coarse**, **Medium**, **Fine** and, from VTracer 2.1, **Ultra**. Ultra is designed for illustrations with fine details, such as thin lines, small highlights and intricate patterns, which it keeps sharper than Fine does.
+
+![The Model and Clustering sections of the VT2 tab. Under Model, VTracer 2.1.0 is selected, with the Graphic engine chosen. Under Clustering, the Resolution buttons read Coarse, Medium, Fine and Ultra, and Ultra is selected.](/kb/images/hardware-and-performance/ultra.svg "Ultra, the fourth Resolution under Clustering, with the Graphic engine.")
+
+That detail costs time and memory. Compared with Fine, Ultra:
+
+- takes about **twice as long**, and
+- uses up to **50% more memory**.
+
+Ultra runs only on a compatible GPU with acceleration on. The app detects whether yours qualifies and offers Ultra only if it does, so on other machines, or with GPU acceleration turned off, choose from Coarse, Medium and Fine.
+
 ## Supported systems
 
 - **macOS** on Apple Silicon.
@@ -41,6 +54,7 @@ Without a suitable GPU, the engine runs on the CPU, using every core, and still 
 ## If tracing is slow or fails
 
 - **Keep the input under 4096 × 4096 pixels.** Crop it to the part you need, or scale it down. VTracer 2 upscales the image before tracing, so a huge input risks running out of memory.
+- **Step down from Ultra to Fine** if a trace runs out of memory or takes too long. Fine needs half the time and less memory, and suits all but the most finely detailed illustrations.
 - **Close other GPU-heavy apps**, such as games, video editors or other AI tools, which compete for GPU memory.
 - **Update your graphics drivers**, especially on Windows and Linux, where VTracer 2 relies on Vulkan.
 - **If the GPU misbehaves,** turn off *Use GPU acceleration where available* under Settings › Tracing to run the engine on the CPU only.
