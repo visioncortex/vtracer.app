@@ -261,11 +261,17 @@ function render(lang: Lang, body: string, draft: boolean, fail: (msg: string) =>
       },
       // The title is the page's one <h1>, so the body starts at ##. Every
       // ## and ### gets an id, so a section can be linked to directly.
+      // A heading can name its id, `## 种子 {#seeds}`: translations keep the
+      // English ids that way, so a link to /kb/gen-ai-lab#seeds still lands
+      // on the section once it points at /zh/kb/gen-ai-lab#seeds.
       heading({ tokens, depth }: Tokens.Heading) {
         if (depth === 1) fail('the title is the heading; start sections at "##"');
-        const inner = this.parser.parseInline(tokens);
+        let inner = this.parser.parseInline(tokens);
+        const named = /\s*\{#([a-z0-9]+(?:-[a-z0-9]+)*)\}\s*$/.exec(inner);
+        if (named) inner = inner.slice(0, named.index);
         if (depth > 3) return `<h${depth}>${inner}</h${depth}>\n`;
-        let id = slugify(inner);
+        let id = named ? named[1] : slugify(inner);
+        if (named && ids.has(id)) fail(`two headings name the id "${id}"`);
         for (let n = 2; ids.has(id); n++) id = `${slugify(inner)}-${n}`;
         ids.add(id);
         return `<h${depth} id="${id}"><a class="kb-anchor" href="#${id}">${inner}</a></h${depth}>\n`;

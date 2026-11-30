@@ -19,7 +19,7 @@ export default function Footer({ langLinks }: { langLinks?: Partial<Record<Lang,
             © {new Date().getFullYear()} <a href={ORG}>Vision Cortex</a>
           </span>
           <nav className="footer-links">
-            <a href="/kb/">{copy.footer.kb}</a>
+            <a href={`${copy.home}kb/`}>{copy.footer.kb}</a>
             <a href="/privacy-policy">{copy.footer.privacy}</a>
             <a href="/terms-of-service">{copy.footer.terms}</a>
             <button

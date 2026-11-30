@@ -250,13 +250,13 @@ export const graphicDesignZh: UseCaseCopy = {
   cta: {
     title: ["开始", "设计", "吧。"],
     download: "下载 VTracer",
-    guides: "阅读指南（英文）",
+    guides: "阅读指南",
   },
-  learn: "了解更多（英文）",
+  learn: "了解更多",
   links: [
-    { href: "/kb/art-styles", label: "画风" },
-    { href: "/kb/pencil-to-vector", label: "从铅笔草图到矢量图" },
-    { href: "/kb/ai-models-for-vector-art", label: "选哪个 AI 模型？" },
+    { href: "/zh/kb/art-styles", label: "画风" },
+    { href: "/zh/kb/pencil-to-vector", label: "从铅笔草图到矢量图" },
+    { href: "/zh/kb/ai-models-for-vector-art", label: "选哪个 AI 模型？" },
   ],
 };
 
@@ -362,13 +362,13 @@ export const graphicDesignJa: UseCaseCopy = {
   cta: {
     title: ["さあ、", "デザイン", "を始めましょう。"],
     download: "VTracer をダウンロード",
-    guides: "ガイドを読む（英語）",
+    guides: "ガイドを読む",
   },
-  learn: "詳しく見る（英語）",
+  learn: "詳しく見る",
   links: [
-    { href: "/kb/art-styles", label: "画風" },
-    { href: "/kb/pencil-to-vector", label: "鉛筆スケッチからベクターへ" },
-    { href: "/kb/ai-models-for-vector-art", label: "どの AI モデルを選ぶ？" },
+    { href: "/ja/kb/art-styles", label: "画風" },
+    { href: "/ja/kb/pencil-to-vector", label: "鉛筆スケッチからベクターへ" },
+    { href: "/ja/kb/ai-models-for-vector-art", label: "どの AI モデルを選ぶ？" },
   ],
 };
 

@@ -81,7 +81,7 @@ export type SiteCopy = {
   lineArt: FactSheetLineArt & {
     title: Accented;
     note: string;
-    /** Links to the Line Art article in the knowledge base, English only for now. */
+    /** Labels the link to the Line Art article in this language's knowledge base. */
     more: string;
   };
   pencil: FactSheetPencil;
@@ -96,7 +96,7 @@ export type SiteCopy = {
   star: string;
   install: { aria: string; copy: string; copied: string };
   cta: { title: Accented; download: string; github: string };
-  /** `kb` labels the knowledge base link, which is English only for now. */
+  /** `kb` labels the link to this language's knowledge base. */
   footer: { kb: string; privacy: string; terms: string; cookies: string; language: string };
   consent: { aria: string; text: string; more: string; decline: string; accept: string };
 };
@@ -313,7 +313,7 @@ export const zh: SiteCopy = {
   },
   footer: {
     // The legal documents are English only; the label says so before the click.
-    kb: "知识库（英文）",
+    kb: "知识库",
     privacy: "隐私政策（英文）",
     terms: "服务条款（英文）",
     cookies: "Cookie 设置",
@@ -426,7 +426,7 @@ export const ja: SiteCopy = {
   },
   footer: {
     // The legal documents are English only; the label says so before the click.
-    kb: "ナレッジベース（英語）",
+    kb: "ナレッジベース",
     privacy: "プライバシーポリシー（英語）",
     terms: "利用規約（英語）",
     cookies: "Cookie 設定",

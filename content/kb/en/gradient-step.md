@@ -1,6 +1,6 @@
 ---
 title: Gradient step explained
-description: Gradient step controls how a tracer turns smooth color into shapes. What the setting does, how VTracer 2 picks it, and one image compared from 0 to 128.
+description: Gradient step controls how a tracer turns smooth color into shapes. What the setting does, how VTracer 2 picks it, and one image compared from 0 to 32.
 section: vtracer-2
 order: 20
 published: 2026-11-22

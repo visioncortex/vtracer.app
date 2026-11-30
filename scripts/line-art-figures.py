@@ -1,4 +1,5 @@
-"""Draws the landing page's Line Art figures into public/line-art/.
+"""Draws the landing page's Line Art figures into public/line-art/, and the
+knowledge base's fused-lines figure into public/kb/images/line-art/.
 
     python3 scripts/line-art-figures.py
 
@@ -71,8 +72,8 @@ def anchors(d):
     return out
 
 
-def near(pts, pad=12):
-    x, y, w, h = WINDOW
+def near(pts, pad=12, window=WINDOW):
+    x, y, w, h = window
     return any(x - pad <= px <= x + w + pad and y - pad <= py <= y + h + pad for px, py in pts)
 
 
@@ -109,11 +110,9 @@ def wireframe(name, src, filled):
     )
 
 
-def splines(name):
-    """Every stroke of the Line Art trace in a color of its own, so each reads
-    as the one unbroken spline it is. Strokes that touch never share a color."""
-    x, y, w, h = WINDOW
-    strokes = [p for p in paths(read("noodles-line-art.xsvg")) if near(points(p["d"]))]
+def spline_colors(strokes):
+    """A color for each stroke, from SPLINE_COLORS, so that strokes which
+    touch never share one."""
     pts = [points(p["d"]) for p in strokes]
 
     # Strokes within R of each other are neighbours.
@@ -151,10 +150,17 @@ def splines(name):
         cost = [sum(1 for j in nb[i] if col[j] == c) for c in range(len(SPLINE_COLORS))]
         col[i] = rng.choice([c for c in range(len(SPLINE_COLORS)) if cost[c] == min(cost)])
     assert not any(col[i] == col[j] for i in range(len(strokes)) for j in nb[i]), "touching splines share a color"
+    return [SPLINE_COLORS[c] for c in col]
 
+
+def splines(name):
+    """Every stroke of the Line Art trace in a color of its own, so each reads
+    as the one unbroken spline it is. Strokes that touch never share a color."""
+    x, y, w, h = WINDOW
+    strokes = [p for p in paths(read("noodles-line-art.xsvg")) if near(points(p["d"]))]
     body = "".join(
-        f'<path stroke="{SPLINE_COLORS[col[i]]}" stroke-width="{p["stroke-width"]}" d="{p["d"]}"/>'
-        for i, p in enumerate(strokes)
+        f'<path stroke="{c}" stroke-width="{p["stroke-width"]}" d="{p["d"]}"/>'
+        for p, c in zip(strokes, spline_colors(strokes))
     )
     write(
         name,
@@ -162,6 +168,65 @@ def splines(name):
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{BG}"/>'
         f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{body}</g></svg>',
     )
+
+
+# Where two lines of the noodles run together at the bottom of a loop, so the
+# ink is one thick band, framed 4:3.
+FUSED = (644, 584, 72, 54)
+
+
+def fused_lines():
+    """For the knowledge base: two lines that touch, fused into one band of
+    ink. Left, the Graphic engine's outline trace (at Ultra resolution), one
+    filled shape. Right, the
+    same ink in grey with the Line Art engine's strokes drawn thin over it in
+    their own colors: two curves, each down the middle of its own line."""
+    x, y, w, h = FUSED
+    # A stacked trace's ink can be one shape spanning the bowl, with none of
+    # its points nearby, so outlines are kept by their bounding box.
+    def overlaps(pts):
+        xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+        return min(xs) <= x + w and max(xs) >= x and min(ys) <= y + h and max(ys) >= y
+
+    # The zoom shows the outline trace's edges at about 6x, so this one is
+    # traced at Ultra resolution, which keeps them smooth that close.
+    kept = [p for p in paths(read("noodles-outline-ultra.svg")) if overlaps(points(p["d"]))]
+
+    def ink(dark):
+        return "".join(
+            f'<path fill="{CANVAS if p["fill"] == "rgb(255,255,255)" else dark}" d="{p["d"]}"/>' for p in kept
+        )
+
+    strokes = [p for p in paths(read("noodles-line-art.xsvg")) if near(points(p["d"]), 30, FUSED)]
+    # The fused pair is the loop and the line under it; trading two colors
+    # (which keeps touching strokes apart) makes them red and purple.
+    swap = {"#ffb400": "#b15cff", "#b15cff": "#ffb400"}
+    lines = "".join(
+        f'<path stroke="{swap.get(c, c)}" stroke-width="{f(float(p["stroke-width"]) * 0.4)}" d="{p["d"]}"/>'
+        for p, c in zip(strokes, spline_colors(strokes))
+    )
+    P, gap, pad = 420, 40, 30
+    ph = P * h / w
+
+    def panel(px, body):
+        return (
+            f'<svg x="{px}" y="{pad}" width="{P}" height="{f(ph)}" viewBox="{x} {y} {w} {h}">'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{CANVAS}"/>{body}</svg>'
+        )
+
+    W = 2 * pad + 2 * P + gap
+    H = 2 * pad + ph
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {f(H)}" width="{W}" height="{f(H)}">'
+        f'<rect width="{W}" height="{f(H)}" fill="{BG}"/>'
+        + panel(pad, ink("#111"))
+        + panel(pad + P + gap, ink(GHOST) + f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{lines}</g>')
+        + "</svg>"
+    )
+    out = os.path.join(ROOT, "public/kb/images/line-art/fused-lines.svg")
+    with open(out, "w") as fh:
+        fh.write(svg)
+    print(f"kb/images/line-art/fused-lines.svg: {len(svg.encode()) / 1024:.0f} KB")
 
 
 def video():
@@ -184,4 +249,5 @@ def video():
 wireframe("outlines.svg", "noodles-outlines.svg", filled=True)
 wireframe("strokes.svg", "noodles-line-art.xsvg", filled=False)
 splines("splines.svg")
+fused_lines()
 video()

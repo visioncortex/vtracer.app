@@ -177,7 +177,8 @@ export const GENAI = {
  * strokes.
  */
 export const LINE_ART = {
-  article: "/kb/line-art-tracing",
+  /** The knowledge base article, in each language's knowledge base. */
+  article: "line-art-tracing",
   outlines: "/line-art/outlines.svg",
   strokes: "/line-art/strokes.svg",
   points: [

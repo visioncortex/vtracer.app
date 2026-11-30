@@ -18,7 +18,7 @@ import { useOS } from "./useOS";
 export default function App() {
   const os = useOS();
   const download = useDownloads();
-  const { sections, lineArt, pencil, shotAlt, scarcity, cta, useCase } = useCopy();
+  const { home, sections, lineArt, pencil, shotAlt, scarcity, cta, useCase } = useCopy();
 
   return (
     <>
@@ -63,7 +63,7 @@ export default function App() {
                   <Accented parts={lineArt.title} />
                 </h2>
                 <p className="section-note">{lineArt.note}</p>
-                <a className="btn btn-ghost btn-sm section-more" href={LINE_ART.article}>
+                <a className="btn btn-ghost btn-sm section-more" href={`${home}kb/${LINE_ART.article}`}>
                   {lineArt.more}
                 </a>
               </div>

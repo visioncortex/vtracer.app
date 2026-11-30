@@ -45,6 +45,10 @@ The Line Art engine follows each line from one end to the other and fits it with
 
 Where lines meet, as the veins meet the stem here, one line runs through as a stroke and the others end against it, so a branching drawing stays a handful of long strokes.
 
+Lines that touch are kept apart, too. Here the bottom of a loop runs into the line below it, and the ink fuses into one thick band. The Line Art engine still finds two lines in it and traces two curves, each down the middle of its own line:
+
+![Two views of the same spot in the noodle drawing. On the left, the outline trace: the bottom of a loop and the line beneath it run together into one thick band of black ink. On the right, the same ink in grey, with the Line Art engine's strokes drawn thin over it: a red curve along the bottom of the loop and a purple curve along the line beneath, two separate strokes through the one band.](/kb/images/line-art/fused-lines.svg "Left, where two lines touch, the ink is one band, and the outline trace one shape. Right, the Line Art engine's two strokes through it, red and purple.")
+
 ## Variable-width strokes
 
 A pen line is seldom one width: it swells under pressure and thins as the pen lifts. In SVG, a stroke has one `stroke-width` along its whole length. **XSVG** adds a width at every anchor, the `x:w` attribute, so one path can swell and taper as the line does.
