@@ -6,7 +6,7 @@ order: 32
 published: 2026-11-30
 ---
 
-An inked drawing is made of lines. Traced the usual way, each line becomes a long, thin filled shape: the vector path runs around the line, along both of its edges. The **Line Art engine**, new in VTracer 2, traces down the middle of each line instead, the way it was inked. Each line becomes one **stroke**: a single vector path with a width. This is also known as a **centerline trace** or a skeletal trace, and it keeps the artistic quality of inked illustrations in a smaller, simpler SVG.
+An inked drawing is made of lines. Traced the usual way, each line becomes a long, thin filled shape: the vector path runs around the line, along both of its edges. The **Line Art engine**, new in VTracer 2, traces down the middle of each line instead, the way it was inked. Each line becomes one **stroke**: a single vector path with a width. This is also known as a **centerline trace** or a skeletal trace, and it gives you artistic control over every line in a smaller, simpler SVG. Fitting each stroke's width as it swells and tapers keeps the artistic quality of inked illustrations.
 
 ![The parsley in a drawing of a bowl of noodles, traced twice and shown with every path selected, as in a vector editor. On the left, traced as outlines: each line is drawn as two blue edges with a row of anchor points along each, and the file is 144 KB. On the right, traced by the Line Art engine as strokes: one blue path down the middle of each line, with far fewer anchors, and the file is 92 KB.](/kb/images/line-art/outlines-vs-strokes.svg "The same drawing as outlines (left) and as strokes (right), with every path selected. Below each, the size of the SVG for the whole drawing.")
 

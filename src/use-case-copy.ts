@@ -4,7 +4,7 @@
  * glossary as the landing page and the fact sheet (描摹, 画风, 强度, 堆叠), and
  * the Japanese the app's ja terms (トレース, 画風, 強度, 線画, スタック), in
  * polite です/ます as the landing page is.
- * Their links go to the English knowledge base, and say so.
+ * Their links go to the knowledge base in the page's own language.
  *
  * A heading with an accented word is a [before, accent, after] triple, as on
  * the landing page.
@@ -20,12 +20,13 @@ export type UseCaseCopy = {
   subStrong: string;
   sub: string;
   download: string;
-  seeStyles: string;
   meta: string;
-  styles: { title: Accented; note: string; alt: string; caption: string; jobs: Text[] };
+  /** `more` is the knowledge base article a section's Learn more opens. */
+  styles: { title: Accented; note: string; more: string; alt: string; caption: string; jobs: Text[] };
   sketch: {
     title: Accented;
     note: string;
+    more: string;
     /** One full-width card each: a figure, then its title and text. */
     points: (Text & { src: string; alt: string })[];
   };
@@ -43,11 +44,11 @@ export const graphicDesign: UseCaseCopy = {
   subStrong: "Sketch it, or say it.",
   sub: "VTracer turns an idea into clean, layered SVG in the look you choose, ready for Illustrator, Figma or Inkscape. Generated and traced on your own device.",
   download: "Download the app",
-  seeStyles: "See the art styles",
   meta: "Free to download · Runs on your device",
   styles: {
     title: ["Nine looks. ", "One", " prompt."],
     note: "Name the subject, pick a style. VTracer’s structured prompt is designed to get the most out of diffusion models: one subject, clean edges, flat color and a plain background, so every result is a vector asset ready to use. Same fox, same seed. Only the style changes.",
+    more: "/kb/gen-ai-lab",
     alt: "Nine traced red foxes, numbered and named: None, Inked, Flat design, Clip art, Cartoon, Stencil, Low poly, Linocut and Line art.",
     caption: "A red fox sitting, in all nine art styles. Every one is a real, editable SVG.",
     jobs: [
@@ -80,6 +81,7 @@ export const graphicDesign: UseCaseCopy = {
   sketch: {
     title: ["Your sketch, ", "finished", "."],
     note: "Snap a photo of a pencil drawing. VTracer lifts your lines off the page, leaving paper, shadows and smudges behind, then generates from your drawing, not instead of it.",
+    more: "/kb/pencil-to-vector",
     points: [
       {
         title: "Finished color artwork",
@@ -142,7 +144,7 @@ export const graphicDesign: UseCaseCopy = {
   },
   learn: "Learn more",
   links: [
-    { href: "/kb/art-styles", label: "Art styles" },
+    { href: "/kb/gen-ai-lab", label: "Gen AI lab" },
     { href: "/kb/pencil-to-vector", label: "Pencil to vector" },
     { href: "/kb/ai-models-for-vector-art", label: "Which AI model?" },
   ],
@@ -155,11 +157,11 @@ export const graphicDesignZh: UseCaseCopy = {
   subStrong: "画出来，或者说出来。",
   sub: "VTracer 把你的创意变成干净、分层的 SVG，画风由你选择，可以直接用于 Illustrator、Figma 或 Inkscape。生成和描摹都在你自己的设备上完成。",
   download: "下载应用",
-  seeStyles: "查看画风",
   meta: "免费下载 · 在你的设备上运行",
   styles: {
     title: ["九种画风，", "一句", "提示词。"],
     note: "写下主体，选一种画风。VTracer 的结构化提示词专为发挥扩散模型的最佳表现而设计：一个主体、干净的边缘、平涂的色彩和纯色背景，因此每个结果都是可以直接使用的矢量素材。同一只狐狸，同一个随机种子，只有画风不同。",
+    more: "/zh/kb/gen-ai-lab",
     alt: "九只描摹好的红狐，标有编号和画风名称：无、墨线、扁平设计、剪贴画、卡通、镂版、低多边形、麻胶版画和线稿。",
     caption: "一只坐着的红狐，九种画风。每一只都是真实、可编辑的 SVG。",
     jobs: [
@@ -192,6 +194,7 @@ export const graphicDesignZh: UseCaseCopy = {
   sketch: {
     title: ["把你的草图", "画完", "。"],
     note: "给铅笔草图拍张照。VTracer 把你的线条从纸面上提取出来，去掉纸张、阴影和污渍，再以你的草图为基础生成，而不是另起炉灶。",
+    more: "/zh/kb/pencil-to-vector",
     points: [
       {
         title: "完整的彩色作品",
@@ -254,7 +257,7 @@ export const graphicDesignZh: UseCaseCopy = {
   },
   learn: "了解更多",
   links: [
-    { href: "/zh/kb/art-styles", label: "画风" },
+    { href: "/zh/kb/gen-ai-lab", label: "Gen AI 实验室" },
     { href: "/zh/kb/pencil-to-vector", label: "从铅笔草图到矢量图" },
     { href: "/zh/kb/ai-models-for-vector-art", label: "选哪个 AI 模型？" },
   ],
@@ -267,11 +270,11 @@ export const graphicDesignJa: UseCaseCopy = {
   subStrong: "描いても、言葉にしても。",
   sub: "VTracer はアイデアを、選んだ画風のクリーンでレイヤー分けされた SVG に変えます。Illustrator、Figma、Inkscape でそのまま使えます。生成もトレースも、あなた自身のデバイス上で行われます。",
   download: "アプリをダウンロード",
-  seeStyles: "画風を見る",
   meta: "無料ダウンロード · デバイス上で動作",
   styles: {
     title: ["9 つの画風、", "ひとつ", "のプロンプト。"],
     note: "主題を書いて、画風を選ぶだけ。VTracer の構造化プロンプトは、拡散モデルの力を最大限に引き出すように設計されています。主題はひとつ、エッジはクリーンに、色はフラットに、背景は無地に。だからどの結果も、すぐに使えるベクター素材になります。同じ狐、同じシード。変わるのは画風だけです。",
+    more: "/ja/kb/gen-ai-lab",
     alt: "番号と名前の付いた、トレース済みの 9 匹の赤い狐：なし、インク、フラットデザイン、クリップアート、カートゥーン、ステンシル、ローポリ、リノカット、線画。",
     caption: "座っている赤い狐を、9 つの画風すべてで。どれも本物の、編集できる SVG です。",
     jobs: [
@@ -304,6 +307,7 @@ export const graphicDesignJa: UseCaseCopy = {
   sketch: {
     title: ["あなたのスケッチを、", "仕上げる", "。"],
     note: "鉛筆画を写真に撮るだけ。VTracer が紙面から線を拾い上げ、紙や影や汚れを置き去りにして、あなたの絵から生成します。あなたの絵の代わりに描くのではありません。",
+    more: "/ja/kb/pencil-to-vector",
     points: [
       {
         title: "仕上がったカラー作品",
@@ -366,7 +370,7 @@ export const graphicDesignJa: UseCaseCopy = {
   },
   learn: "詳しく見る",
   links: [
-    { href: "/ja/kb/art-styles", label: "画風" },
+    { href: "/ja/kb/gen-ai-lab", label: "Gen AI ラボ" },
     { href: "/ja/kb/pencil-to-vector", label: "鉛筆スケッチからベクターへ" },
     { href: "/ja/kb/ai-models-for-vector-art", label: "どの AI モデルを選ぶ？" },
   ],

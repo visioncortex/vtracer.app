@@ -181,7 +181,7 @@ export const en: SiteCopy = {
   lineArt: {
     ...fsEn.lineArt,
     title: ["Line art to ", "strokes", ""],
-    note: `${fsEn.lineArt.intro} Drag across the bowl: the same drawing in 1,134 curves instead of 3,192, and 92 KB instead of 144 KB.`,
+    note: fsEn.lineArt.intro,
     more: "Learn more",
   },
   pencil: fsEn.pencil,
@@ -289,7 +289,7 @@ export const zh: SiteCopy = {
   lineArt: {
     ...fsZh.lineArt,
     title: ["从线稿到", "矢量线条", ""],
-    note: `${fsZh.lineArt.intro}拖动看看这碗面：同一幅画，曲线从 3,192 条减少到 1,134 条，文件从 144 KB 减少到 92 KB。`,
+    note: fsZh.lineArt.intro,
     more: "了解更多",
   },
   pencil: fsZh.pencil,
@@ -402,7 +402,7 @@ export const ja: SiteCopy = {
   lineArt: {
     ...fsJa.lineArt,
     title: ["線画を", "ストローク", "に"],
-    note: `${fsJa.lineArt.intro}この麺どんぶりの絵をドラッグして比べてみてください。同じ絵が、曲線 3,192 本から 1,134 本に、144 KB から 92 KB になります。`,
+    note: fsJa.lineArt.intro,
     more: "詳しく見る",
   },
   pencil: fsJa.pencil,

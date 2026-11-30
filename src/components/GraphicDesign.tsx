@@ -11,12 +11,15 @@ function Section({
   num,
   title,
   note,
+  more,
   children,
 }: {
   id: string;
   num: string;
   title: [string, string, string];
   note: string;
+  /** A knowledge base article that goes deeper, and its link's label. */
+  more?: { href: string; label: string };
   children: React.ReactNode;
 }) {
   return (
@@ -29,6 +32,11 @@ function Section({
               <Accented parts={title} />
             </h2>
             <p className="section-note">{note}</p>
+            {more && (
+              <a className="btn btn-ghost btn-sm section-more" href={more.href}>
+                {more.label}
+              </a>
+            )}
           </div>
         </div>
         {children}
@@ -77,15 +85,12 @@ export default function GraphicDesign({ copy }: { copy: UseCaseCopy }) {
               <a className="btn btn-primary" href={download(os)}>
                 {copy.download}
               </a>
-              <a className="btn btn-ghost" href="#styles">
-                {copy.seeStyles}
-              </a>
             </div>
             <p className="hero-meta">{copy.meta}</p>
           </div>
         </section>
 
-        <Section id="styles" num="01" title={copy.styles.title} note={copy.styles.note}>
+        <Section id="styles" num="01" title={copy.styles.title} note={copy.styles.note} more={{ href: copy.styles.more, label: copy.learn }}>
           <figure className="uc-figure narrow">
             <img src="/kb/images/art-styles/styles.svg" alt={copy.styles.alt} width={840} height={944} />
             <figcaption>{copy.styles.caption}</figcaption>
@@ -93,7 +98,7 @@ export default function GraphicDesign({ copy }: { copy: UseCaseCopy }) {
           <Cards points={copy.styles.jobs} />
         </Section>
 
-        <Section id="sketch" num="02" title={copy.sketch.title} note={copy.sketch.note}>
+        <Section id="sketch" num="02" title={copy.sketch.title} note={copy.sketch.note} more={{ href: copy.sketch.more, label: copy.learn }}>
           {copy.sketch.points.map((point) => (
             <article className="showcase-item uc-wide" key={point.src}>
               <img className="uc-wide-img" src={point.src} alt={point.alt} width={988} height={324} loading="lazy" />

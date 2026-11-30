@@ -98,7 +98,7 @@ export const en: FactSheetCopy = {
   },
   lineArt: {
     intro:
-      "The new Line Art engine traces a drawing down the middle of each line, the way it was inked, instead of around both its edges, so it keeps the artistic quality of inked illustrations.",
+      "The new Line Art engine traces down the middle of each line, the way it was inked, for artistic control over every stroke. And it fits each stroke's width as it swells and tapers, keeping the artistic quality of inked illustrations.",
     caption:
       "The same drawing as outlines and as strokes, with every path selected: 1,134 curves instead of 3,192, and 92 KB instead of 144 KB.",
     outlines: "Outlines · 144 KB",
@@ -255,7 +255,7 @@ export const zhHans: FactSheetCopy = {
   },
   lineArt: {
     intro:
-      "全新的线稿引擎沿着每条线的中心描摹，就像它当初被勾画出来那样，而不是绕着线的两侧边缘，因此保留了手绘插画的艺术质感。",
+      "全新的线稿引擎沿着每条线的中心描摹，就像当初落笔那样，让你对每一笔都有艺术掌控。它还会拟合每条线条粗细的起伏与收锋，保留手绘插画的艺术质感。",
     caption:
       "同一幅画分别描摹成轮廓和线条，全部路径选中：曲线从 3,192 条减少到 1,134 条，文件从 144 KB 减少到 92 KB。",
     outlines: "轮廓 · 144 KB",
@@ -418,7 +418,7 @@ export const ja: FactSheetCopy = {
   },
   lineArt: {
     intro:
-      "新しい線画エンジンは、線の両側の輪郭をなぞるのではなく、描かれたとおりに線の中心をたどるので、インクで描いたイラストの芸術的な質感が保たれます。",
+      "新しい線画エンジンは、描かれたとおりに線の中心をたどるので、ストロークの一本一本を芸術的にコントロールできます。さらに入りから抜きまでの太さの変化をストロークに当てはめるので、インクで描いたイラストの芸術的な質感が保たれます。",
     caption:
       "同じ絵をアウトラインとストロークでトレースし、すべてのパスを選択した状態。曲線は 3,192 本から 1,134 本に、ファイルは 144 KB から 92 KB になります。",
     outlines: "アウトライン · 144 KB",

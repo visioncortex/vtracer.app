@@ -23,7 +23,7 @@ You need a model that supports reference images. In the Gen AI lab, that is **FL
 ![The VTracer app on the Gen AI tab, showing the jumping cat on a transparent canvas, with earlier rounds of it in the Rounds column. In the right panel, the Sketch panel holds the original cat on its yellow background, with Original selected above it; both are marked 1. Reference, below the sketch, is marked 2. In the Prompt section, Raw is selected and the raw prompt reads Make the cat jump in the air with all four paws off the ground, keep the same art style, outline, colors and collar; both are marked 3. The Generate button is marked 4.](/kb/images/edit-with-a-reference-image/own-image.svg "Steps 1 to 4: the image in the Sketch panel, Reference, a raw prompt, and Generate.")
 
 1. **Put your image in the Sketch panel.** Drop it onto the **Sketch** panel on the right, and choose **Original** above it, so the model sees your picture as it is, in color.
-2. **Choose Reference** under the image, not **Reimagine**.
+2. **Choose Reference** under the image, not **Redraw**.
 3. **Write the change as a raw prompt.** Choose **Raw** in the **Prompt** section and describe the edit in a sentence. A raw prompt is sent to the model as written, with no art style or wrapper added, which suits an instruction better than a subject and details.
 4. Click **Generate**.
 
