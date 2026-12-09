@@ -22,16 +22,19 @@ published: 2026-11-22
 | ダウンロード元 | [city96/FLUX.1-schnell-gguf](https://huggingface.co/city96/FLUX.1-schnell-gguf) と [city96/t5-v1_1-xxl-encoder-gguf](https://huggingface.co/city96/t5-v1_1-xxl-encoder-gguf)（[black-forest-labs/FLUX.1-schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell) とその T5 エンコーダーの量子化版）。CLIP は [comfyanonymous/flux_text_encoders](https://huggingface.co/comfyanonymous/flux_text_encoders)、オートエンコーダーは [second-state/FLUX.1-schnell-GGUF](https://huggingface.co/second-state/FLUX.1-schnell-GGUF) から | [leejet/FLUX.2-klein-4B-GGUF](https://huggingface.co/leejet/FLUX.2-klein-4B-GGUF)（[black-forest-labs/FLUX.2-klein-4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) の量子化版）。テキストエンコーダーは [unsloth/Qwen3-4B-GGUF](https://huggingface.co/unsloth/Qwen3-4B-GGUF) から |
 | ライセンス | Apache 2.0 | Apache 2.0 |
 
-VTracer はこれらのモデルを配布していません：あなたが選んだときに、アプリが上記のリポジトリからダウンロードし、あなたはライセンスに同意します。これはあなたと Black Forest Labs との間のものです。どちらも Apache 2.0 で、商用利用が認められています。klein 9B や FLUX.2 [dev] など、ほかの FLUX.2 モデルは非商用ライセンスのため、ラボには入っていません。
+VTracer はこれらのモデルを配布していません：あなたがインストールしたときに、アプリが上記のリポジトリからダウンロードし、あなたはライセンスに同意します。これはあなたと Black Forest Labs との間のものです。どちらも Apache 2.0 で、商用利用が認められています。klein 9B や FLUX.2 [dev] など、ほかの FLUX.2 モデルは非商用ライセンスのため、ラボには入っていません。
 
 FLUX モデルは、ノイズを直線的な経路で画像へと動かす**フローマッチング**で学習されています。また、画像モデルに、テキストエンコーダーとして大規模言語モデルを組み合わせているので、長く正確なプロンプトを理解します。出典：[FLUX.1 schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell) と [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) のモデルカード、Black Forest Labs による [FLUX.1](https://bfl.ai/announcements/24-08-01-bfl) と [FLUX.2 klein](https://bfl.ai/blog/flux2-klein-towards-interactive-visual-intelligence) の発表。
 
 ## VTracer で FLUX を使ってベクターアートを生成する方法 {#how-to-generate-vector-art-with-flux-in-vtracer}
 
-1. **Gen AI** タブを開き、モデルメニューから **FLUX.1 schnell** または **FLUX.2 klein** を選びます。初回はライセンスに同意すると、アプリが Hugging Face からダウンロードしてインストールします。FLUX.1 schnell はラボで最も大きなダウンロードなので、時間とディスク容量に余裕を見ておいてください。
-2. **主題**と必要な**ディテール**を入力し、[画風](/kb/art-styles)を選びます。
-3. **生成**。画像はデバイス上で生成され、VTracer 2 が背景を除去してトレースします。
-4. FLUX.2 klein なら、左側の列でラウンドの **⋯** メニューをクリックして**参照画像として使う**を選び、変更内容を書いてもう一度生成します。次のラウンドには、そのキャラクターやスタイルが引き継がれます。[参照画像を使ってベクターアートを編集する方法](/kb/edit-with-a-reference-image)を参照してください。
+![このマシン タブを開いたモデル ウィンドウ（番号 1）。モデルはローカルで動き、ダウンロードは提供元から行われ、ライセンスを受けるのはあなたであると説明している。FLUX の下の 3 つのモデルに番号 2：インストール済みでアンインストール ボタンのある FLUX.2 klein 4B（4.8 GB）と、それぞれにインストール ボタンのある 2 つのサイズの FLUX.1 schnell（8.1 GB と 11.6 GB）。](/kb/images/gen-ai-lab/install-flux.svg "このマシン タブ（1）と FLUX のモデル（2）。インストール済みの FLUX.2 klein と、インストールできる 2 つのサイズの FLUX.1 schnell。")
+
+1. **Gen AI** タブで、**モデル**セクションのメニューの横にある歯車、**設定**ボタンをクリックします。**モデル**ウィンドウの**このマシン**タブで、**FLUX.2 klein** の横にある**インストール**をクリックします。おすすめはこちらです。ダウンロードは FLUX.1 schnell の半分以下、メモリも半分で済み、画像から始めるときはラボでいちばんのモデルです。アプリが Hugging Face からダウンロードしてインストールします。**FLUX.1 schnell** は、その細かな線が欲しいときだけ追加でインストールしてください。ラボで最も大きなダウンロードで、16 GB のメモリが必要です。
+2. ウィンドウを閉じ、モデルメニューから **FLUX.2 klein** を選びます。
+3. **主題**と必要な**ディテール**を入力し、[画風](/kb/art-styles)を選びます。
+4. **生成**。画像はデバイス上で生成され、VTracer 2 が背景を除去してトレースします。
+5. FLUX.2 klein なら、左側の列でラウンドの **⋯** メニューをクリックして**参照画像として使う**を選び、変更内容を書いてもう一度生成します。次のラウンドには、そのキャラクターやスタイルが引き継がれます。[参照画像を使ってベクターアートを編集する方法](/kb/edit-with-a-reference-image)を参照してください。
 
 ## FLUX.2 klein：image-to-image に最適 {#flux2-klein-the-best-for-image-to-image}
 

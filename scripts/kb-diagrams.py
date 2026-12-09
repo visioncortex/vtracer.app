@@ -1876,13 +1876,15 @@ def ui_box(x0, y0, x1, y1, r=8):
 APP_CROP = (56, 38, 1496, 848)  # the app window in a 1552 × 922 macOS screenshot
 
 
-def app_shot(slug, name, marks, blur=()):
+def app_shot(slug, name, marks, blur=(), out=None):
     """An app screenshot cropped to its window (no macOS shadow), marked with steps.
 
     Screenshots live in scripts/kb-sources/images/<slug>/ and are kept out
     of git (.gitignore): the figure embeds them. marks and blur are in the
     screenshot's own pixels; blur hides personal details, such as an email.
     Returns False, keeping the figure as it is, if the screenshot is missing.
+    out names the figure, where one screenshot makes several; it defaults to
+    the screenshot's name.
     """
     from PIL import Image, ImageFilter
 
@@ -1904,7 +1906,7 @@ def app_shot(slug, name, marks, blur=()):
         else:
             x, y, n = v
             body.append(ui_badge(x - ox, y - oy, n))
-    write(slug, name + ".svg", svg(w, h, "\n".join(body)))
+    write(slug, (out or name) + ".svg", svg(w, h, "\n".join(body)))
     return True
 
 
@@ -2164,6 +2166,25 @@ def gen_ai_models_window():
 
 
 
+def install_model_steps():
+    """Installing a local model, for each model's article: the Models window's
+    Local tab (1) and that model's entry (2), Install or, once installed,
+    Uninstall. Two screenshots of the tab, scrolled to Stable Diffusion and
+    FLUX, and down to Z-Image."""
+    slug = "gen-ai-lab"
+    # Badge 1 sits left of the tab, clear of the window title above it.
+    local = [("box", 509, 160, 553, 194), ("badge", 474, 177, 1)]
+    app_shot(slug, "install-model", local + [
+        ("box", 517, 300, 1018, 450), ("badge", 1078, 375, 2),
+    ], out="install-stable-diffusion")
+    app_shot(slug, "install-model", local + [
+        ("box", 517, 488, 1018, 734), ("badge", 1078, 611, 2),
+    ], out="install-flux")
+    app_shot(slug, "choose-model", local + [
+        ("box", 517, 669, 1018, 740), ("badge", 1078, 704, 2),
+    ], out="install-z-image")
+
+
 def own_image_edit():
     """Editing your own artwork with a reference image: the ginger cat, then the same cat jumping.
 
@@ -2199,6 +2220,20 @@ def line_art_steps():
         ("badge", 1160, 575, 4),
         ("box", 1185, 654, 1478, 700),
         ("badge", 1160, 677, 5),
+    ])
+
+
+def color_trace_steps():
+    """Tracing a color SVG with the Line Art engine: 1. Line Art. 2. The SVG,
+    dropped in (here out.svg, three cats from the Gen AI lab). 3. Ink Color
+    and Ink Tolerance, under Clustering."""
+    app_shot("line-art", "color-trace-app", [
+        ("box", 1332, 185, 1472, 216),
+        ("badge", 1160, 200, 1),
+        ("box", 88, 122, 152, 147),
+        ("badge", 178, 134, 2),
+        ("box", 1185, 298, 1478, 390),
+        ("badge", 1160, 330, 3),
     ])
 
 
@@ -2361,8 +2396,10 @@ palettes()
 interior_vote()
 palette_steps()
 gen_ai_models_window()
+install_model_steps()
 own_image_edit()
 line_art_steps()
+color_trace_steps()
 outlines_vs_strokes()
 stroke_widths()
 blush_edit_video()

@@ -24,16 +24,19 @@ published: 2026-11-22
 | Downloaded from | [city96/FLUX.1-schnell-gguf](https://huggingface.co/city96/FLUX.1-schnell-gguf) and [city96/t5-v1_1-xxl-encoder-gguf](https://huggingface.co/city96/t5-v1_1-xxl-encoder-gguf), quantizations of [black-forest-labs/FLUX.1-schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell) and its T5 encoder; CLIP from [comfyanonymous/flux_text_encoders](https://huggingface.co/comfyanonymous/flux_text_encoders), the autoencoder from [second-state/FLUX.1-schnell-GGUF](https://huggingface.co/second-state/FLUX.1-schnell-GGUF) | [leejet/FLUX.2-klein-4B-GGUF](https://huggingface.co/leejet/FLUX.2-klein-4B-GGUF), a quantization of [black-forest-labs/FLUX.2-klein-4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B); the text encoder from [unsloth/Qwen3-4B-GGUF](https://huggingface.co/unsloth/Qwen3-4B-GGUF) |
 | License | Apache 2.0 | Apache 2.0 |
 
-VTracer does not distribute these models: the app downloads them from the repositories above when you choose them, and you accept the license, which is between you and Black Forest Labs. Both are Apache 2.0, which allows commercial use. Other FLUX.2 models, such as klein 9B and FLUX.2 [dev], have non-commercial licenses and are not in the lab.
+VTracer does not distribute these models: the app downloads them from the repositories above when you install them, and you accept the license, which is between you and Black Forest Labs. Both are Apache 2.0, which allows commercial use. Other FLUX.2 models, such as klein 9B and FLUX.2 [dev], have non-commercial licenses and are not in the lab.
 
 FLUX models are trained with **flow matching**, which moves noise toward an image along a straight path, and pair the image model with a large language model as the text encoder, so they understand long, precise prompts. Sources: the model cards for [FLUX.1 schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell) and [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B), and Black Forest Labs' announcements of [FLUX.1](https://bfl.ai/announcements/24-08-01-bfl) and [FLUX.2 klein](https://bfl.ai/blog/flux2-klein-towards-interactive-visual-intelligence).
 
 ## How to generate vector art with FLUX in VTracer
 
-1. Open the **Gen AI** tab and choose **FLUX.1 schnell** or **FLUX.2 klein** from the model menu. The first time, accept its license, and the app downloads it from Hugging Face and installs it. FLUX.1 schnell is the largest download in the lab, so allow time and disk space.
-2. Type a **subject** and any **details**, and pick an [art style](/kb/art-styles).
-3. **Generate.** The image is generated on your device and traced by VTracer 2, with the background removed.
-4. With FLUX.2 klein, click the **⋯** menu on a round in the column on the left and choose **Use as reference image**, then describe the change and generate again. The next round carries over its character or style. See [How to edit vector art with a reference image](/kb/edit-with-a-reference-image).
+![The Models window on its Local tab, marked 1. It says models run locally, downloads come from the publisher, and you are the licensee. Under FLUX, three models are marked 2: FLUX.2 klein 4B, 4.8 GB, installed, with an Uninstall button, and FLUX.1 schnell in two sizes, 8.1 GB and 11.6 GB, each with an Install button.](/kb/images/gen-ai-lab/install-flux.svg "The Local tab (1) and the FLUX models (2): FLUX.2 klein, installed, and FLUX.1 schnell in two sizes, ready to install.")
+
+1. Open the **Gen AI** tab and click the **settings** button, the gear beside the menu in the **Model** section. In the **Models** window, on the **Local** tab, click **Install** beside **FLUX.2 klein**. We recommend it: it is less than half the download of FLUX.1 schnell, needs half the memory, and is the best model in the lab when you start from an image. The app downloads it from Hugging Face and installs it. Install **FLUX.1 schnell** as well only if you want its fine line work: it is the largest download in the lab and needs 16 GB of memory.
+2. Close the window and choose **FLUX.2 klein** from the model menu.
+3. Type a **subject** and any **details**, and pick an [art style](/kb/art-styles).
+4. **Generate.** The image is generated on your device and traced by VTracer 2, with the background removed.
+5. With FLUX.2 klein, click the **⋯** menu on a round in the column on the left and choose **Use as reference image**, then describe the change and generate again. The next round carries over its character or style. See [How to edit vector art with a reference image](/kb/edit-with-a-reference-image).
 
 ## FLUX.2 klein: the best for image-to-image
 

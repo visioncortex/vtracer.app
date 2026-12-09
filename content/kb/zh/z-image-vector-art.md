@@ -20,17 +20,20 @@ published: 2026-11-22
 | 下载来源 | [leejet/Z-Image-Turbo-GGUF](https://huggingface.co/leejet/Z-Image-Turbo-GGUF)，[Tongyi-MAI/Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) 的量化版本；文本编码器来自 [unsloth/Qwen3-4B-GGUF](https://huggingface.co/unsloth/Qwen3-4B-GGUF)，自编码器来自 [second-state/FLUX.1-schnell-GGUF](https://huggingface.co/second-state/FLUX.1-schnell-GGUF) |
 | 许可协议 | Apache 2.0：允许商用 |
 
-VTracer 不分发该模型：当你选择它时，应用会从上面的仓库下载，你需要接受它的许可协议，这是你与发布方之间的协议。
+VTracer 不分发该模型：当你安装它时，应用会从上面的仓库下载，你需要接受它的许可协议，这是你与发布方之间的协议。
 
 它的架构是单流扩散 Transformer：文本和图像在同一个共享序列中处理。Z-Image 还经过训练，能在图中渲染中文和英文文字，它的语言模型文本编码器也能读懂这两种语言。资料来源：[模型卡](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo)和 [Z-Image 论文](https://arxiv.org/abs/2511.22699)。
 
 ## 如何在 VTracer 中用 Z-Image Turbo 生成矢量图 {#how-to-generate-vector-art-with-z-image-turbo-in-vtracer}
 
-1. 打开 **Gen AI** 标签页，从模型菜单中选择 **Z-Image Turbo**。第一次使用时，接受它的许可协议，应用会从 Hugging Face 下载并安装它：约 6.5 GB。之后它可以离线运行。
-2. 输入一个**主体**，比如*一只坐着的红狐*，再加上任意**细节**。
-3. 选一种[画风](/kb/art-styles)。Z-Image Turbo 支持所有画风。
-4. **生成。** 实验室在你的设备上生成图片，并用 VTracer 2 描摹，背景会被去除。
-5. 多试几个**随机种子**，给喜欢的回合加星，然后保存 SVG。
+![模型窗口的本机标签页，标记为 1。上面说明模型在本机运行，下载来自发布方，你是许可的被授权人。Z-Image 下的 Z-Image-Turbo（6.1 GB）标记为 2；它已经安装，所以按钮显示为卸载。](/kb/images/gen-ai-lab/install-z-image.svg "本机标签页（1）和 Z-Image Turbo（2）。点击安装即可下载模型；装好之后，按钮会变成卸载。")
+
+1. 打开 **Gen AI** 标签页，点击**设置**按钮，也就是**模型**区域里菜单旁边的齿轮。在**模型**窗口的**本机**标签页中，点击 **Z-Image Turbo** 旁边的**安装**。应用会从 Hugging Face 下载并安装它：约 6.5 GB。之后它可以离线运行。
+2. 关闭窗口，从模型菜单中选择 **Z-Image Turbo**。
+3. 输入一个**主体**，比如*一只坐着的红狐*，再加上任意**细节**。
+4. 选一种[画风](/kb/art-styles)。Z-Image Turbo 支持所有画风。
+5. **生成。** 实验室在你的设备上生成图片，并用 VTracer 2 描摹，背景会被去除。
+6. 多试几个**随机种子**，给喜欢的回合加星，然后保存 SVG。
 
 ## 所有画风 {#every-art-style}
 

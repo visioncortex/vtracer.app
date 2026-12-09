@@ -20,17 +20,20 @@ published: 2026-11-22
 | ダウンロード元 | [leejet/Z-Image-Turbo-GGUF](https://huggingface.co/leejet/Z-Image-Turbo-GGUF)（[Tongyi-MAI/Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) の量子化版）。テキストエンコーダーは [unsloth/Qwen3-4B-GGUF](https://huggingface.co/unsloth/Qwen3-4B-GGUF)、オートエンコーダーは [second-state/FLUX.1-schnell-GGUF](https://huggingface.co/second-state/FLUX.1-schnell-GGUF) から |
 | ライセンス | Apache 2.0：商用利用可 |
 
-VTracer はこのモデルを配布していません：あなたが選んだときに、アプリが上記のリポジトリからダウンロードし、あなたはそのライセンスに同意します。これはあなたと提供元との間のものです。
+VTracer はこのモデルを配布していません：あなたがインストールしたときに、アプリが上記のリポジトリからダウンロードし、あなたはそのライセンスに同意します。これはあなたと提供元との間のものです。
 
 アーキテクチャはシングルストリームの拡散トランスフォーマーで、テキストと画像をひとつの共有シーケンスで処理します。Z-Image は中国語と英語の文字を描くようにも学習されていて、言語モデルのテキストエンコーダーはその両方を読みます。出典：[モデルカード](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo)と [Z-Image の論文](https://arxiv.org/abs/2511.22699)。
 
 ## VTracer で Z-Image Turbo を使ってベクターアートを生成する方法 {#how-to-generate-vector-art-with-z-image-turbo-in-vtracer}
 
-1. **Gen AI** タブを開き、モデルメニューから **Z-Image Turbo** を選びます。初回はライセンスに同意すると、アプリが Hugging Face からダウンロードしてインストールします（約 6.5 GB）。その後はオフラインで動きます。
-2. *a red fox sitting* のような**主題**を入力し、必要に応じて**ディテール**を加えます。
-3. [画風](/kb/art-styles)を選びます。Z-Image Turbo はすべての画風に対応しています。
-4. **生成**。ラボがデバイス上で画像を生成し、VTracer 2 で背景を除去してトレースします。
-5. **シード**をいくつか試し、気に入ったラウンドにスターを付けて、SVG を保存します。
+![このマシン タブを開いたモデル ウィンドウ（番号 1）。モデルはローカルで動き、ダウンロードは提供元から行われ、ライセンスを受けるのはあなたであると説明している。Z-Image の下の Z-Image-Turbo（6.1 GB）に番号 2。インストール済みなので、ボタンはアンインストールになっている。](/kb/images/gen-ai-lab/install-z-image.svg "このマシン タブ（1）と Z-Image Turbo（2）。インストールでモデルをダウンロードします。インストール後は、ボタンがアンインストールに変わります。")
+
+1. **Gen AI** タブで、**モデル**セクションのメニューの横にある歯車、**設定**ボタンをクリックします。**モデル**ウィンドウの**このマシン**タブで、**Z-Image Turbo** の横にある**インストール**をクリックします。アプリが Hugging Face からダウンロードしてインストールします（約 6.5 GB）。その後はオフラインで動きます。
+2. ウィンドウを閉じ、モデルメニューから **Z-Image Turbo** を選びます。
+3. *a red fox sitting* のような**主題**を入力し、必要に応じて**ディテール**を加えます。
+4. [画風](/kb/art-styles)を選びます。Z-Image Turbo はすべての画風に対応しています。
+5. **生成**。ラボがデバイス上で画像を生成し、VTracer 2 で背景を除去してトレースします。
+6. **シード**をいくつか試し、気に入ったラウンドにスターを付けて、SVG を保存します。
 
 ## すべての画風に対応 {#every-art-style}
 

@@ -37,7 +37,7 @@ A **seed** is the random number a generation starts from. The same prompt, art s
 
 ## Models
 
-The lab runs five open models, from three families. VTracer does not distribute them: when you choose one, you accept its license, and the app downloads it from Hugging Face, from the publisher or a community quantization of the publisher's model, and installs it on your device.
+The lab runs five open models, from three families. VTracer does not distribute them: when you install one, you accept its license, and the app downloads it from Hugging Face, from the publisher or a community quantization of the publisher's model, and installs it on your device. To install one, click the **settings** button, the gear beside the menu in the **Model** section, and click **Install** beside the model on the **Local** tab of the **Models** window; then choose it from the model menu.
 
 | Model | Family | Best for |
 | --- | --- | --- |

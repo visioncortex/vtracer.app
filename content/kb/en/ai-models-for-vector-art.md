@@ -55,7 +55,7 @@ The license covers the model, and in most cases what you may do with its images:
 | FLUX.2 klein 4B | Apache 2.0 | Allowed |
 | Z-Image Turbo | Apache 2.0 | Allowed |
 
-VTracer does not distribute these models: the app downloads each one from Hugging Face when you choose it, and you accept its license, which is between you and the publisher. Read the license itself before relying on it for commercial work; this table is a summary, not legal advice.
+VTracer does not distribute these models: the app downloads each one from Hugging Face when you install it, and you accept its license, which is between you and the publisher. Read the license itself before relying on it for commercial work; this table is a summary, not legal advice.
 
 ## Beyond the local models
 

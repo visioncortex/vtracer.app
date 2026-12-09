@@ -24,16 +24,19 @@ published: 2026-11-22
 | Downloaded from | [Green-Sky/SD-Turbo-GGUF](https://huggingface.co/Green-Sky/SD-Turbo-GGUF), a quantization of [stabilityai/sd-turbo](https://huggingface.co/stabilityai/sd-turbo) | [OlegSkutte/sdxl-turbo-GGUF](https://huggingface.co/OlegSkutte/sdxl-turbo-GGUF), a quantization of [stabilityai/sdxl-turbo](https://huggingface.co/stabilityai/sdxl-turbo) |
 | License | Stability AI Community License | Stability AI Community License |
 
-VTracer does not distribute these models: the app downloads them from the repositories above when you choose them, and you accept the license, which is between you and Stability AI. The [Stability AI Community License](https://stability.ai/license) allows commercial use for individuals and organizations with under USD 1 million in annual revenue; above that, Stability AI requires an enterprise license.
+VTracer does not distribute these models: the app downloads them from the repositories above when you install them, and you accept the license, which is between you and Stability AI. The [Stability AI Community License](https://stability.ai/license) allows commercial use for individuals and organizations with under USD 1 million in annual revenue; above that, Stability AI requires an enterprise license.
 
 Both were made fast with [Adversarial Diffusion Distillation](https://arxiv.org/abs/2311.17042), which lets them generate in a single step. Their model cards ([SD-Turbo](https://huggingface.co/stabilityai/sd-turbo), [SDXL-Turbo](https://huggingface.co/stabilityai/sdxl-turbo)) note that neither renders legible text, and that SD-Turbo follows prompts less closely than SDXL-Turbo.
 
 ## How to generate vector art with Stable Diffusion in VTracer
 
-1. Open the **Gen AI** tab and choose **SD-Turbo** or **SDXL-Turbo** from the model menu. The first time, accept its license, and the app downloads it from Hugging Face and installs it.
-2. Type a short **subject**, and pick an [art style](/kb/art-styles). **Inked**, with thick outlines and flat cel colors, was designed for SDXL-Turbo.
-3. **Generate.** The image is generated on your device and traced by VTracer 2, with the background removed.
-4. Generate several rounds with different seeds, and keep the one with the plainest background.
+![The Models window on its Local tab, marked 1. It says models run locally, downloads come from the publisher, and you are the licensee. Under Stable Diffusion, SD-Turbo, 1.9 GB, and SDXL-Turbo, 3.8 GB, are marked 2; both are installed, so their buttons read Uninstall.](/kb/images/gen-ai-lab/install-stable-diffusion.svg "The Local tab (1) and the Stable Diffusion models (2). Install downloads a model; once it is installed, the button reads Uninstall.")
+
+1. Open the **Gen AI** tab and click the **settings** button, the gear beside the menu in the **Model** section. In the **Models** window, on the **Local** tab, click **Install** beside **SD-Turbo** or **SDXL-Turbo**. The app downloads it from Hugging Face and installs it.
+2. Close the window and choose the model from the model menu.
+3. Type a short **subject**, and pick an [art style](/kb/art-styles). **Inked**, with thick outlines and flat cel colors, was designed for SDXL-Turbo.
+4. **Generate.** The image is generated on your device and traced by VTracer 2, with the background removed.
+5. Generate several rounds with different seeds, and keep the one with the plainest background.
 
 ## SD-Turbo: speed first
 

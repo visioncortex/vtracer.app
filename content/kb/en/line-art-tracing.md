@@ -4,6 +4,7 @@ description: Trace an inked drawing into centerline SVG strokes, one vector path
 section: vtracer-2
 order: 32
 published: 2026-11-30
+updated: 2026-12-09
 ---
 
 An inked drawing is made of lines. Traced the usual way, each line becomes a long, thin filled shape: the vector path runs around the line, along both of its edges. The **Line Art engine**, new in VTracer 2, traces down the middle of each line instead, the way it was inked. Each line becomes one **stroke**: a single vector path with a width. This is also known as a **centerline trace** or a skeletal trace, and it gives you artistic control over every line in a smaller, simpler SVG. Fitting each stroke's width as it swells and tapers keeps the artistic quality of inked illustrations.
@@ -21,9 +22,9 @@ For the whole drawing, the outline trace takes 3,192 Bézier curves and 144 KB. 
 | To reshape a line | Move two edges and keep them in step | Move its anchors |
 | A pen plotter, a laser or an embroidery machine | Goes round each line, along both edges | Follows each line once |
 | Solid black areas | Filled shapes | Filled shapes, in a layer of their own in XSVG |
-| Color | Any | Black on white |
+| Color | Any | Black on white, or the outlines of a VTracer color trace |
 
-Use the **Line Art** engine for drawings made of lines: ink illustrations, comics, coloring pages, hand lettering and line logos. Use the **Graphic** engine for color artwork and flat shapes, and whenever you want each line as a shape to fill or cut out, as for vinyl or stickers.
+Use the **Line Art** engine for drawings made of lines: ink illustrations, comics, coloring pages, hand lettering and line logos. Use the **Graphic** engine for color artwork and flat shapes, and whenever you want each line as a shape to fill or cut out, as for vinyl or stickers. For color artwork with black outlines, you can have both: trace it with the Graphic engine, then trace the SVG with the Line Art engine to turn its outlines into strokes. See [Outlines of a color trace](#outlines-of-a-color-trace).
 
 ## How to trace line art
 
@@ -74,6 +75,30 @@ The width changes evenly along the curve from one anchor to the next, so a long 
 Because each line is a single path, editing the trace is like editing the drawing. Drag an anchor to reshape a beak, pull a handle to bend a curve, change a width to give a line more weight. You have artistic control over every detail, and the line keeps its inked character. With outlines, the same change means moving two edges and keeping them parallel.
 
 ![A traced bird in a vector editor. The anchors of its beak are selected and dragged into a new shape, then the line over its head is made thicker.](/line-art/bird-edit.mp4 "Editing a Line Art trace: reshaping the beak, then thickening the line over the head.")
+
+## Outlines of a color trace
+
+The Line Art engine also traces a color SVG that VTracer made, such as a cartoon from the Graphic engine or the [Gen AI lab](/kb/gen-ai-lab). It redraws the black outlines as strokes and keeps every colored shape as it was. The artwork looks the same, but its lines are now strokes you can edit.
+
+In a stacked trace, the black outline is not a line of its own. It is the dark silhouette at the bottom, showing between the colored shapes laid over it. To give a line more weight, you would have to reshape the silhouette and the colors around it. After the Line Art engine, each line is one stroke over the colors.
+
+![The head of a grey and white cartoon cat, from a color trace of three cats, shown twice with its outline selected. On the left, the color trace: the black outline is one filled shape, the whole silhouette of the cat under its colors, selected along its outer edge, with a row of anchors around the head and every whisker. On the right, after the Line Art engine: the outline is a few strokes down the middle of the lines, with far fewer anchors, and each whisker is a stroke of its own. The colors, eyes and mouth are the same in both.](/kb/images/line-art/color-trace.svg "Left, the color trace: the outline is the silhouette under the colors. Right, after the Line Art engine: strokes down the middle of the lines, over the same colors.")
+
+To trace a color SVG:
+
+![The VTracer app on the VT2 tab, with out.svg open, a color trace of three cats from the Gen AI lab. The Line Art button under Model is marked 1, the file name out.svg above the image is marked 2, and Ink Color, set to #000000, and Ink Tolerance, set to 80, under Clustering are marked 3.](/kb/images/line-art/color-trace-app.svg "Line Art (1), an SVG from VTracer (2), and Ink Color and Ink Tolerance (3).")
+
+1. On the **VT2** tab, choose the **Line Art** engine under **Model**.
+2. Drop in an SVG or XSVG that VTracer made, such as one from the Gen AI lab.
+3. Under **Clustering**, set the **Ink Color** of the outlines, and the **Ink Tolerance**: how close to that color a shape must be to count as ink. The default ink color is black, which suits most color traces.
+
+The other settings work as they do for a drawing; see [How to trace line art](#how-to-trace-line-art).
+
+Only the ink becomes strokes. Small solid shapes, such as the eyes and mouth here, stay filled shapes, and the colors are not traced again.
+
+Each line then edits like any other Line Art stroke. Here the tip of an ear is reshaped by its anchors, then the whiskers are selected and moved:
+
+![The orange cat from the same color trace, after the Line Art engine, in a vector editor. The anchors of its outline are selected and the tip of the ear on the right is dragged into a new shape; then the whiskers on the right are selected and moved.](/kb/images/line-art/color-trace-edit.mp4 "Editing a color trace after the Line Art engine: reshaping an ear, then moving the whiskers.")
 
 ## What it is for
 

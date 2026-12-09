@@ -22,16 +22,19 @@ published: 2026-11-22
 | 下载来源 | [city96/FLUX.1-schnell-gguf](https://huggingface.co/city96/FLUX.1-schnell-gguf) 和 [city96/t5-v1_1-xxl-encoder-gguf](https://huggingface.co/city96/t5-v1_1-xxl-encoder-gguf)，即 [black-forest-labs/FLUX.1-schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell) 及其 T5 编码器的量化版本；CLIP 来自 [comfyanonymous/flux_text_encoders](https://huggingface.co/comfyanonymous/flux_text_encoders)，自编码器来自 [second-state/FLUX.1-schnell-GGUF](https://huggingface.co/second-state/FLUX.1-schnell-GGUF) | [leejet/FLUX.2-klein-4B-GGUF](https://huggingface.co/leejet/FLUX.2-klein-4B-GGUF)，[black-forest-labs/FLUX.2-klein-4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) 的量化版本；文本编码器来自 [unsloth/Qwen3-4B-GGUF](https://huggingface.co/unsloth/Qwen3-4B-GGUF) |
 | 许可协议 | Apache 2.0 | Apache 2.0 |
 
-VTracer 不分发这些模型：当你选择它们时，应用会从上面的仓库下载，你需要接受许可协议，这是你与 Black Forest Labs 之间的协议。两者都采用 Apache 2.0，允许商用。其他 FLUX.2 模型，比如 klein 9B 和 FLUX.2 [dev]，采用非商用许可，不在实验室中。
+VTracer 不分发这些模型：当你安装它们时，应用会从上面的仓库下载，你需要接受许可协议，这是你与 Black Forest Labs 之间的协议。两者都采用 Apache 2.0，允许商用。其他 FLUX.2 模型，比如 klein 9B 和 FLUX.2 [dev]，采用非商用许可，不在实验室中。
 
 FLUX 模型用**流匹配**训练，沿一条直线路径把噪声推向图片，并把图像模型与作为文本编码器的大型语言模型搭配在一起，因此能理解又长又精确的提示词。资料来源：[FLUX.1 schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell) 和 [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) 的模型卡，以及 Black Forest Labs 发布 [FLUX.1](https://bfl.ai/announcements/24-08-01-bfl) 和 [FLUX.2 klein](https://bfl.ai/blog/flux2-klein-towards-interactive-visual-intelligence) 的公告。
 
 ## 如何在 VTracer 中用 FLUX 生成矢量图 {#how-to-generate-vector-art-with-flux-in-vtracer}
 
-1. 打开 **Gen AI** 标签页，从模型菜单中选择 **FLUX.1 schnell** 或 **FLUX.2 klein**。第一次使用时，接受它的许可协议，应用会从 Hugging Face 下载并安装它。FLUX.1 schnell 是实验室里下载体积最大的模型，请预留时间和磁盘空间。
-2. 输入一个**主体**和任意**细节**，并选一种[画风](/kb/art-styles)。
-3. **生成。** 图片在你的设备上生成，并由 VTracer 2 描摹，背景会被去除。
-4. 使用 FLUX.2 klein 时，在左侧那一栏中点击某个回合上的 **⋯** 菜单，选择**用作参考图**，然后描述你想要的改动，再生成一次。下一个回合会延续它的角色或风格。参见[如何用参考图编辑矢量图](/kb/edit-with-a-reference-image)。
+![模型窗口的本机标签页，标记为 1。上面说明模型在本机运行，下载来自发布方，你是许可的被授权人。FLUX 下的三个模型标记为 2：已安装的 FLUX.2 klein 4B（4.8 GB），按钮为卸载；以及两种大小的 FLUX.1 schnell（8.1 GB 和 11.6 GB），各有一个安装按钮。](/kb/images/gen-ai-lab/install-flux.svg "本机标签页（1）和 FLUX 模型（2）：已安装的 FLUX.2 klein，以及两种大小、可以安装的 FLUX.1 schnell。")
+
+1. 打开 **Gen AI** 标签页，点击**设置**按钮，也就是**模型**区域里菜单旁边的齿轮。在**模型**窗口的**本机**标签页中，点击 **FLUX.2 klein** 旁边的**安装**。我们推荐它：下载体积不到 FLUX.1 schnell 的一半，内存也只需一半，而且从图片出发时，它是实验室里最好的模型。应用会从 Hugging Face 下载并安装它。只有想要更精细的线条时，才需要另外安装 **FLUX.1 schnell**：它是实验室里下载体积最大的模型，需要 16 GB 内存。
+2. 关闭窗口，从模型菜单中选择 **FLUX.2 klein**。
+3. 输入一个**主体**和任意**细节**，并选一种[画风](/kb/art-styles)。
+4. **生成。** 图片在你的设备上生成，并由 VTracer 2 描摹，背景会被去除。
+5. 使用 FLUX.2 klein 时，在左侧那一栏中点击某个回合上的 **⋯** 菜单，选择**用作参考图**，然后描述你想要的改动，再生成一次。下一个回合会延续它的角色或风格。参见[如何用参考图编辑矢量图](/kb/edit-with-a-reference-image)。
 
 ## FLUX.2 klein：图生图的首选 {#flux2-klein-the-best-for-image-to-image}
 

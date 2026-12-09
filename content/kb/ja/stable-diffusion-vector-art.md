@@ -22,16 +22,19 @@ published: 2026-11-22
 | ダウンロード元 | [Green-Sky/SD-Turbo-GGUF](https://huggingface.co/Green-Sky/SD-Turbo-GGUF)（[stabilityai/sd-turbo](https://huggingface.co/stabilityai/sd-turbo) の量子化版） | [OlegSkutte/sdxl-turbo-GGUF](https://huggingface.co/OlegSkutte/sdxl-turbo-GGUF)（[stabilityai/sdxl-turbo](https://huggingface.co/stabilityai/sdxl-turbo) の量子化版） |
 | ライセンス | Stability AI Community License | Stability AI Community License |
 
-VTracer はこれらのモデルを配布していません：あなたが選んだときに、アプリが上記のリポジトリからダウンロードし、あなたはライセンスに同意します。これはあなたと Stability AI との間のものです。[Stability AI Community License](https://stability.ai/license) は、年間売上が 100 万米ドル未満の個人と組織に商用利用を認めています。それを超える場合、Stability AI はエンタープライズライセンスを求めています。
+VTracer はこれらのモデルを配布していません：あなたがインストールしたときに、アプリが上記のリポジトリからダウンロードし、あなたはライセンスに同意します。これはあなたと Stability AI との間のものです。[Stability AI Community License](https://stability.ai/license) は、年間売上が 100 万米ドル未満の個人と組織に商用利用を認めています。それを超える場合、Stability AI はエンタープライズライセンスを求めています。
 
 どちらも [Adversarial Diffusion Distillation](https://arxiv.org/abs/2311.17042) で高速化されていて、1 ステップで生成できます。モデルカード（[SD-Turbo](https://huggingface.co/stabilityai/sd-turbo)、[SDXL-Turbo](https://huggingface.co/stabilityai/sdxl-turbo)）には、どちらも読める文字は描けないこと、そして SD-Turbo は SDXL-Turbo ほどプロンプトに忠実に従わないことが記されています。
 
 ## VTracer で Stable Diffusion を使ってベクターアートを生成する方法 {#how-to-generate-vector-art-with-stable-diffusion-in-vtracer}
 
-1. **Gen AI** タブを開き、モデルメニューから **SD-Turbo** または **SDXL-Turbo** を選びます。初回はライセンスに同意すると、アプリが Hugging Face からダウンロードしてインストールします。
-2. 短い**主題**を入力し、[画風](/kb/art-styles)を選びます。太い輪郭線とフラットなセル調の色の**インク**は、SDXL-Turbo のために設計されたものです。
-3. **生成**。画像はデバイス上で生成され、VTracer 2 が背景を除去してトレースします。
-4. シードを変えて何ラウンドか生成し、背景が最もすっきりしたものを残します。
+![このマシン タブを開いたモデル ウィンドウ（番号 1）。モデルはローカルで動き、ダウンロードは提供元から行われ、ライセンスを受けるのはあなたであると説明している。Stable Diffusion の下の SD-Turbo（1.9 GB）と SDXL-Turbo（3.8 GB）に番号 2。どちらもインストール済みなので、ボタンはアンインストールになっている。](/kb/images/gen-ai-lab/install-stable-diffusion.svg "このマシン タブ（1）と Stable Diffusion のモデル（2）。インストールでモデルをダウンロードします。インストール後は、ボタンがアンインストールに変わります。")
+
+1. **Gen AI** タブで、**モデル**セクションのメニューの横にある歯車、**設定**ボタンをクリックします。**モデル**ウィンドウの**このマシン**タブで、**SD-Turbo** または **SDXL-Turbo** の横にある**インストール**をクリックします。アプリが Hugging Face からダウンロードしてインストールします。
+2. ウィンドウを閉じ、モデルメニューからそのモデルを選びます。
+3. 短い**主題**を入力し、[画風](/kb/art-styles)を選びます。太い輪郭線とフラットなセル調の色の**インク**は、SDXL-Turbo のために設計されたものです。
+4. **生成**。画像はデバイス上で生成され、VTracer 2 が背景を除去してトレースします。
+5. シードを変えて何ラウンドか生成し、背景が最もすっきりしたものを残します。
 
 ## SD-Turbo：スピード重視 {#sd-turbo-speed-first}
 

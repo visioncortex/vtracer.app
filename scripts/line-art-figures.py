@@ -229,6 +229,109 @@ def fused_lines():
     print(f"kb/images/line-art/fused-lines.svg: {len(svg.encode()) / 1024:.0f} KB")
 
 
+# The grey cat's head, in a color trace of three cats, framed 4:3.
+CAT = (700, 572, 320, 240)
+
+
+def is_ink(fill):
+    """Near-black: the outlines, eyes and mouths of a color trace."""
+    rgb = list(map(int, re.findall(r"\d+", fill or "")))
+    return len(rgb) == 3 and max(rgb) < 40
+
+
+def color_trace():
+    """For the knowledge base: a color SVG traced by VTracer, and the Line Art
+    engine's trace of it. Left, the cat's black outline as the Graphic engine
+    traced it, one filled shape, selected: two edges with their anchors.
+    Right, the same cat after Line Art, the outline now strokes down its
+    middle, selected, and every other shape as it was. The selected line's
+    ink is grey in both, so its paths show over it; the eyes and mouth, which
+    stay filled shapes, stay black."""
+    x, y, w, h = CAT
+
+    def overlaps(pts, pad=0):
+        xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+        return min(xs) <= x + w + pad and max(xs) >= x - pad and min(ys) <= y + h + pad and max(ys) >= y - pad
+
+    def art(src, line):
+        """The trace, with its line ink (as `line` picks it) in grey."""
+        kept = [p for p in paths(read(src)) if overlaps(points(p["d"]))]
+        return kept, "".join(f'<path fill="{GHOST if line(p) else p.get("fill")}" d="{p["d"]}"/>' for p in kept)
+
+    def selected(ps):
+        wire = "".join(f'<path d="{p["d"]}"/>' for p in ps)
+        s = 2.6
+        dots = "".join(
+            f'<rect x="{f(ax - s / 2)}" y="{f(ay - s / 2)}" width="{s}" height="{s}"/>'
+            for p in ps
+            for ax, ay in anchors(p["d"])
+            if x - 4 <= ax <= x + w + 4 and y - 4 <= ay <= y + h + 4
+        )
+        return (
+            f'<g fill="none" stroke="{BRAND}" stroke-width="1.5" vector-effect="non-scaling-stroke">{wire}</g>'
+            f'<g fill="#fff" stroke="{BRAND}" stroke-width="1" vector-effect="non-scaling-stroke">{dots}</g>'
+        )
+
+    # Left: the source. Its outlines are the big ink shapes.
+    def outline(p):
+        return is_ink(p.get("fill")) and len(p["d"]) > 2000
+
+    left, left_ink = art("cats-color.svg", outline)
+    outlines = [p for p in left if outline(p)]
+    # Right: the compiled trace for the ink, the XSVG's strokes for the paths.
+    _, right_ink = art("cats-line-art.svg", lambda p: p.get("id", "").startswith("stroke-"))
+    strokes = [p for p in paths(read("cats-line-art.xsvg")) if "x:w" in p and overlaps(points(p["d"]), 10)]
+
+    P, gap, pad = 420, 40, 30
+    ph = P * h / w
+
+    def panel(px, body):
+        return (
+            f'<svg x="{px}" y="{pad}" width="{P}" height="{f(ph)}" viewBox="{x} {y} {w} {h}">'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff"/>{body}</svg>'
+        )
+
+    W = 2 * pad + 2 * P + gap
+    H = 2 * pad + ph
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {f(H)}" width="{W}" height="{f(H)}">'
+        f'<rect width="{W}" height="{f(H)}" fill="{BG}"/>'
+        + panel(pad, left_ink + selected(outlines))
+        + panel(pad + P + gap, right_ink + selected(strokes))
+        + "</svg>"
+    )
+    out = os.path.join(ROOT, "public/kb/images/line-art/color-trace.svg")
+    with open(out, "w") as fh:
+        fh.write(svg)
+    print(f"kb/images/line-art/color-trace.svg: {len(svg.encode()) / 1024:.0f} KB, "
+          f"{sum(len(anchors(p['d'])) for p in outlines)} outline anchors, {len(strokes)} strokes")
+
+
+def cats_video():
+    """For the knowledge base: the orange cat of the color trace, after the
+    Line Art engine, edited in a vector editor: an ear's anchors dragged
+    higher, then the whiskers selected and moved. Seconds 1 to 9 of the
+    recording, cropped to a 16:9 part of the editor's canvas, the size of the
+    bird clip, as H.264, with a poster from the moment the ear is pulled up,
+    which the knowledge base pairs with the clip by name (-poster.webp)."""
+    src = os.path.join(SRC, "cats-edit.mov")
+    out = os.path.join(ROOT, "public/kb/images/line-art")
+    mp4 = os.path.join(out, "color-trace-edit.mp4")
+    # The canvas spans x 51-1438, y 101-869 of the 1442 x 902 recording, with
+    # the tool palette and its shadow over its left edge, up to x 140. The cat
+    # spans x 299-967 and starts at y 183: 16:9 of the canvas, centered on the
+    # cat across, from just above its ears down past its whiskers.
+    crop = "crop=976:549:145:140"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-to", "9", "-i", src, "-an",
+                    "-vf", f"{crop},scale=960:540:flags=lanczos,fps=30,format=yuv420p",
+                    "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-movflags", "+faststart", mp4], check=True)
+    frame = subprocess.run(
+        ["ffmpeg", "-v", "error", "-ss", "3", "-i", mp4, "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"],
+        check=True, capture_output=True,
+    ).stdout
+    Image.open(io.BytesIO(frame)).save(os.path.join(out, "color-trace-edit-poster.webp"), quality=82)
+    print(f"kb/images/line-art/color-trace-edit.mp4: {os.path.getsize(mp4) / 1024:.0f} KB")
+
 def video():
     """The bird edit at twice the speed, as H.264, with a poster from the
     moment the beak's anchors are showing."""
@@ -250,4 +353,6 @@ wireframe("outlines.svg", "noodles-outlines.svg", filled=True)
 wireframe("strokes.svg", "noodles-line-art.xsvg", filled=False)
 splines("splines.svg")
 fused_lines()
+color_trace()
+cats_video()
 video()

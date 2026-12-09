@@ -22,17 +22,20 @@ published: 2026-11-22
 | Downloaded from | [leejet/Z-Image-Turbo-GGUF](https://huggingface.co/leejet/Z-Image-Turbo-GGUF), a quantization of [Tongyi-MAI/Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo); the text encoder from [unsloth/Qwen3-4B-GGUF](https://huggingface.co/unsloth/Qwen3-4B-GGUF) and the autoencoder from [second-state/FLUX.1-schnell-GGUF](https://huggingface.co/second-state/FLUX.1-schnell-GGUF) |
 | License | Apache 2.0: commercial use allowed |
 
-VTracer does not distribute the model: the app downloads it from the repositories above when you choose it, and you accept its license, which is between you and the publisher.
+VTracer does not distribute the model: the app downloads it from the repositories above when you install it, and you accept its license, which is between you and the publisher.
 
 Its architecture is a single-stream diffusion transformer: the text and the image are processed in one shared sequence. Z-Image was also trained to render text in Chinese and English, and its language-model text encoder reads both. Sources: the [model card](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) and the [Z-Image paper](https://arxiv.org/abs/2511.22699).
 
 ## How to generate vector art with Z-Image Turbo in VTracer
 
-1. Open the **Gen AI** tab and choose **Z-Image Turbo** from the model menu. The first time, accept its license, and the app downloads it from Hugging Face and installs it: about 6.5 GB. After that it runs offline.
-2. Type a **subject**, such as *a red fox sitting*, and add any **details**.
-3. Pick an [art style](/kb/art-styles). Z-Image Turbo supports all of them.
-4. **Generate.** The lab generates the image on your device and traces it with VTracer 2, with the background removed.
-5. Try a few **seeds**, star the rounds you like, and save the SVG.
+![The Models window on its Local tab, marked 1. It says models run locally, downloads come from the publisher, and you are the licensee. Under Z-Image, Z-Image-Turbo, 6.1 GB, is marked 2; it is installed, so its button reads Uninstall.](/kb/images/gen-ai-lab/install-z-image.svg "The Local tab (1) and Z-Image Turbo (2). Install downloads a model; once it is installed, the button reads Uninstall.")
+
+1. Open the **Gen AI** tab and click the **settings** button, the gear beside the menu in the **Model** section. In the **Models** window, on the **Local** tab, click **Install** beside **Z-Image Turbo**. The app downloads it from Hugging Face and installs it: about 6.5 GB. After that it runs offline.
+2. Close the window and choose **Z-Image Turbo** from the model menu.
+3. Type a **subject**, such as *a red fox sitting*, and add any **details**.
+4. Pick an [art style](/kb/art-styles). Z-Image Turbo supports all of them.
+5. **Generate.** The lab generates the image on your device and traces it with VTracer 2, with the background removed.
+6. Try a few **seeds**, star the rounds you like, and save the SVG.
 
 ## Every art style
 
