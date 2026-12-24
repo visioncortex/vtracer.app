@@ -279,7 +279,46 @@ body::after {
   color: var(--fg);
 }
 
+/* Narrow screens have room for one link beside Download. The others only jump
+   down the landing page, so the knowledge base is the one that stays. */
 @media (max-width: 860px) {
+  .nav-inner {
+    gap: 20px;
+  }
+
+  .nav-links a:not(.nav-kb) {
+    display: none;
+  }
+
+  .brand,
+  .nav-links,
+  .nav-inner .btn {
+    white-space: nowrap;
+  }
+}
+
+/* Phones: tightened so the name, the link and Download share one line. */
+@media (max-width: 480px) {
+  .nav-inner {
+    gap: 14px;
+  }
+
+  .brand-name {
+    font-size: 1.2rem;
+  }
+
+  .nav-links {
+    font-size: 0.8125rem;
+  }
+
+  .nav-inner .btn {
+    padding-inline: 14px;
+    font-size: 0.8125rem;
+  }
+}
+
+/* The smallest phones cannot fit all three; the footer has the link too. */
+@media (max-width: 350px) {
   .nav-links {
     display: none;
   }

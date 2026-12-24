@@ -74,6 +74,8 @@ updated: 2026-12-09
 
 ![矢量编辑器中一只描摹好的小鸟。它鸟喙的锚点被选中并拖成新的形状，接着头顶的线条被加粗。](/line-art/bird-edit.mp4 "编辑线稿描摹结果：重塑鸟喙，再加粗头顶的线条。")
 
+Stylus 是一款内置 VTracer 的矢量编辑器。在其中，Direct select 工具用来移动锚点和控制柄，它的 Stroke Width 选项则可以设置每个锚点处的线宽。见它的 [Select 与 Direct select 指南（英文）](https://stylus.dev/kb/select-and-direct-select)。
+
 ## 彩色描摹的轮廓线 {#outlines-of-a-color-trace}
 
 线稿引擎也能描摹 VTracer 生成的彩色 SVG，比如图形引擎或 [Gen AI 实验室](/kb/gen-ai-lab)做出的卡通画。它把黑色轮廓线重新画成线条，每个彩色形状都原样保留。作品看起来一模一样，但其中的线已经是可以编辑的线条。

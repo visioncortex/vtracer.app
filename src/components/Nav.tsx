@@ -27,6 +27,9 @@ export default function Nav() {
         <nav className="nav-links">
           <a href={`${copy.home}#background`}>{copy.nav.whatsNew}</a>
           <a href={`${copy.home}#gen-ai`}>{copy.nav.prompt}</a>
+          <a className="nav-kb" href={`${copy.home}kb/`}>
+            {copy.footer.kb}
+          </a>
         </nav>
         <a className="btn btn-primary btn-sm" href={download(os)}>
           {copy.nav.download}

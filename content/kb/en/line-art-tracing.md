@@ -76,6 +76,8 @@ Because each line is a single path, editing the trace is like editing the drawin
 
 ![A traced bird in a vector editor. The anchors of its beak are selected and dragged into a new shape, then the line over its head is made thicker.](/line-art/bird-edit.mp4 "Editing a Line Art trace: reshaping the beak, then thickening the line over the head.")
 
+In Stylus, a vector editor with VTracer built in, the Direct select tool moves anchors and handles, and its Stroke Width option sets the thickness at each anchor. See its [guide to Select and Direct select](https://stylus.dev/kb/select-and-direct-select).
+
 ## Outlines of a color trace
 
 The Line Art engine also traces a color SVG that VTracer made, such as a cartoon from the Graphic engine or the [Gen AI lab](/kb/gen-ai-lab). It redraws the black outlines as strokes and keeps every colored shape as it was. The artwork looks the same, but its lines are now strokes you can edit.

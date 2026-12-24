@@ -57,3 +57,5 @@ In a design app, a compiled mesh is an image clipped to a shape: it looks right 
 Kept as XSVG, the mesh is still a grid of corners, and you can edit it point by point. Here the corners of the blush are selected and dragged lower, and the blush moves down the cheek, still blending smoothly into the skin:
 
 ![The anime face in a vector editor, zoomed in on one eye and cheek, with the face's mesh drawn over it as a grid of square corner points. A block of corners on the cheek, where the blush is, is selected and dragged down, and the pink blush follows them lower on the cheek. The grid then disappears, leaving the face with its blush in the new place.](/kb/images/mesh-gradients/blush-edit.mp4 "Editing the mesh in XSVG: selecting the corners of the blush and dragging them lower.")
+
+To edit a mesh this way in Stylus, a vector editor with VTracer built in, choose the Gradient tool and click the shaded area to show its grid. Its [Gradient tool guide](https://stylus.dev/kb/gradient-tool) covers moving, recoloring and adding points.
