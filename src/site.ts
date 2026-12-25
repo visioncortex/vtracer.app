@@ -17,19 +17,17 @@ export const MANIFEST_URL =
 export const RIVAL_NAME = "Affinity";
 
 /**
- * Stated on the page so the comparison is reproducible. Settings were tuned
- * per image rather than left at defaults, which is the first thing anyone
- * doubting a competitor comparison will ask about.
- */
-export const RIVAL_VERSION = "mid-June '26 (build 4557)";
-
-/**
  * Each side is served as what it actually is: the source stays a raster, and
  * both traces are the real SVG files, so the vector side is genuinely vector.
  *
  * `aspect` is the natural aspect of the source art. `focus` frames the crop:
  * x/y are the point of the source art to centre on (0-1), and zoom is how far
  * in to push relative to the stage width.
+ *
+ * The rival's `version` and `settings` are stated on the page so the comparison
+ * is reproducible. Settings were tuned per image rather than left at defaults,
+ * which is the first thing anyone doubting a competitor comparison will ask
+ * about. The version sits on each sample because they are re-traced separately.
  */
 export const COMPARISONS = [
   {
@@ -41,8 +39,9 @@ export const COMPARISONS = [
     vtracer: { src: "/compare/indian-girl_vtracer.svg", paths: 593, kb: 341 },
     rival: {
       src: "/compare/indian-girl_affinity.svg",
-      paths: 2361,
-      kb: 764,
+      paths: 2387,
+      kb: 771,
+      version: "December '26 (build 5118)",
       settings: "Edge Threshold 0%, Curve Fitting Tolerance 50%",
     },
   },
@@ -57,6 +56,7 @@ export const COMPARISONS = [
       src: "/compare/tiger-woman_affinity.svg",
       paths: 112,
       kb: 45,
+      version: "mid-June '26 (build 4557)",
       settings: "Edge Threshold 25%, Curve Fitting Tolerance 25%",
     },
   },

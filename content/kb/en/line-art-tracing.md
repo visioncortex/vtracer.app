@@ -74,7 +74,7 @@ The width changes evenly along the curve from one anchor to the next, so a long 
 
 Because each line is a single path, editing the trace is like editing the drawing. Drag an anchor to reshape a beak, pull a handle to bend a curve, change a width to give a line more weight. You have artistic control over every detail, and the line keeps its inked character. With outlines, the same change means moving two edges and keeping them parallel.
 
-![A traced bird in a vector editor. The anchors of its beak are selected and dragged into a new shape, then the line over its head is made thicker.](/line-art/bird-edit.mp4 "Editing a Line Art trace: reshaping the beak, then thickening the line over the head.")
+![The Stylus window with a traced bird open. The tip of its beak is dragged forward by its anchors, then Stroke Width is turned on in the toolbar and a small circle beside an anchor is dragged, which makes the lines of the beak thicker. The line over the head is thickened the same way.](/kb/images/line-art/stylus-stroke-width.mp4 "Editing a Line Art trace in Stylus: reshaping the beak, then thickening its lines and the line over the head.")
 
 In Stylus, a vector editor with VTracer built in, the Direct select tool moves anchors and handles, and its Stroke Width option sets the thickness at each anchor. See its [guide to Select and Direct select](https://stylus.dev/kb/select-and-direct-select).
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Wipe from "./Wipe";
-import { COMPARISONS, RIVAL_NAME, RIVAL_VERSION, STAGE_ASPECT } from "../site";
+import { COMPARISONS, RIVAL_NAME, STAGE_ASPECT } from "../site";
 import { useCopy } from "../site-copy";
 
 type LeftSide = "original" | "rival";
@@ -107,7 +107,7 @@ export default function Comparator() {
       <p className="cmp-note">
         {left === "rival" && (
           <>
-            {RIVAL_NAME} {RIVAL_VERSION} — {rival.settings}.{" "}
+            {RIVAL_NAME} {rival.version} — {rival.settings}.{" "}
           </>
         )}
         {cmp.yourself}
