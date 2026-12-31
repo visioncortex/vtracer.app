@@ -27,10 +27,10 @@ translations should use the `zh`/`ja` Gen AI screenshots.
 | 2 | Basics | Why convert a JPEG or PNG to vector? *(written)* | `why-convert-images-to-vector` |
 | 3 | Basics | What is SVG? *(written)* | `what-is-svg` |
 | 4 | Basics | What is VTracer? *(written)* | `what-is-vtracer` |
-| 5 | How tracing works | How vector tracing works *(written)* | `how-vector-tracing-works` |
-| 6 | How tracing works | Color clustering *(written)* | `color-clustering` |
-| 7 | How tracing works | Stacked vs cutout *(written)* | `stacked-vs-cutout` |
-| 8 | How tracing works | Curve fitting *(written)* | `curve-fitting` |
+| 5 | How VTracer works | How vector tracing works *(written)* | `how-vector-tracing-works` |
+| 6 | How VTracer works | Color clustering *(written)* | `color-clustering` |
+| 7 | How VTracer works | Stacked vs cutout *(written)* | `stacked-vs-cutout` |
+| 8 | How VTracer works | Curve fitting *(written)* | `curve-fitting` |
 | 9 | VTracer 2 | From VTracer 1 to VTracer 2 *(written)* | `vtracer-1-vs-vtracer-2` |
 | 10 | VTracer 2 | Gradient step explained *(written)* | `gradient-step` |
 | 11 | VTracer 2 | What is a mesh gradient? *(written)* | `mesh-gradients` |

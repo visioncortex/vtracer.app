@@ -1,8 +1,8 @@
 ---
 title: "Color fitting: limited-color SVGs for screen printing and 3D printing"
 description: Convert an image to an SVG in your own palette or a set number of colors, for screen printing and multi-color 3D printing, and how VTracer 2 picks each color.
-section: vtracer-2
-order: 35
+section: how-tracing-works
+order: 50
 published: 2026-11-30
 ---
 

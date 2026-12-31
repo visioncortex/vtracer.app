@@ -105,7 +105,7 @@ export const SECTIONS: { id: string; name: Record<Lang, string> }[] = [
   },
   {
     id: "how-tracing-works",
-    name: { en: "How tracing works", zh: "描摹原理", ja: "トレースの仕組み" },
+    name: { en: "How VTracer works", zh: "VTracer 的工作原理", ja: "VTracer の仕組み" },
   },
   {
     id: "vtracer-2",
