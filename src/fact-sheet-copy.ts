@@ -148,7 +148,7 @@ export const en: FactSheetCopy = {
     ],
     [
       "How long does the trial run?",
-      `${TRIAL.days} days from activation, or ${TRIAL.traces.toLocaleString("en-US")} traces, whichever comes first.`,
+      `A trial license lasts ${TRIAL.days} days. You can renew it after it expires.`,
     ],
     [
       "How many machines can I trial on?",
@@ -311,7 +311,7 @@ export const zhHans: FactSheetCopy = {
     ["试用需要信用卡吗？", "不需要。只需一个账户，在应用内即可开启试用。"],
     [
       "试用期有多长？",
-      `自激活起 ${TRIAL.days} 天，或 ${TRIAL.traces.toLocaleString("zh-CN")} 次描摹，以先到者为准。`,
+      `试用授权有效期为 ${TRIAL.days} 天，到期后可以续期。`,
     ],
     [
       "可以在几台机器上试用？",
@@ -480,7 +480,7 @@ export const ja: FactSheetCopy = {
     ],
     [
       "トライアル期間はどのくらいですか？",
-      `アクティベートから ${TRIAL.days} 日、または ${TRIAL.traces.toLocaleString("ja-JP")} 回のトレースのうち、早く達したほうまでです。`,
+      `トライアルライセンスの有効期間は ${TRIAL.days} 日間です。期限が切れたあとに更新できます。`,
     ],
     [
       "何台のマシンで試せますか？",
